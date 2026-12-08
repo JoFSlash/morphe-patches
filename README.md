@@ -73,6 +73,11 @@ The bundle ends up in `patches/build/libs/patches-*.mpp`. Each app has its own p
 `patches/src/main/kotlin/app/jofslash/patches/<app>/` and its own extension in `extensions/<app>/`, so a patched
 app only gets its own code. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Support
+
+The patches are free and stay free. If you want to support my open-source work, you can
+[buy me a coffee](https://buymeacoffee.com/jofslash).
+
 ## License
 
 <!-- OWNERS_START -->
