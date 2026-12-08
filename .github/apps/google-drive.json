@@ -6,15 +6,21 @@
   "readme": {
     "style": "generated",
     "order": [
-      "App"
+      "App",
+      "Layout",
+      "Ads and promos",
+      "Privacy"
     ],
     "intro": {
-      "App": "Signing in, the tab Drive opens on and how it looks."
+      "App": "Signing in, the tab Drive opens on and how it looks.",
+      "Layout": "Buttons and tabs you don't use.",
+      "Ads and promos": "Google One banners, pop-ups and Gemini.",
+      "Privacy": "A lock for the app and fewer permissions."
     }
   },
   "store": "https://play.google.com/store/apps/details?id=com.google.android.apps.docs",
   "package": "com.google.android.apps.docs",
-  "summary": "A second Drive next to the official one, signed in through MicroG-RE, that opens on your files and has a pure black theme.",
+  "summary": "A second Drive next to the official one, signed in through MicroG-RE, that opens on your files, with an app lock, a pure black theme and fewer promos.",
   "owners": [
     "Google"
   ],

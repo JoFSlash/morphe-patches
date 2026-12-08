@@ -13,6 +13,9 @@ No root needed.
 
 - **Opens on your files:** always the Files tab, or another one you choose.
 - **Black theme:** a pure black background in the dark theme (off by default).
+- **App lock:** asks for your fingerprint or the phone's PIN (off by default).
+- **Fewer promos:** no Google One banners, Get more storage button or pop-ups; Gemini can be hidden too.
+- **Tidier:** the scan button and the tabs you don't use can be hidden.
 
 More storage and paid Google One or Gemini features are not part of these patches: Google's servers decide about
 those.

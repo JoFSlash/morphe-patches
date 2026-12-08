@@ -16,6 +16,16 @@ daily version workflow doesn't cover Drive yet (no `versions` in `.github/apps/g
 - **Black theme** changes the dark background colors in the resources, for the screens made of views, and in
   Compose's ColorScheme constructor, found by its `toString`, for the rest. The wallpaper's colors tint them, so dark
   grays with a little color count too.
+- **App lock** starts its own screen over every other one while the app is locked; a view over the content wouldn't cover
+  dialogs. Only the main process locks: the state isn't shared with the few screens in other processes.
+- **Hide Get more storage** and **Hide scan button** move the buttons into a parent that is gone, because the app looks
+  them up and shows them itself.
+- **Hide promos** stops GrowthKit's "show promo" methods, found by their `PromoContext` parameter, except the one for
+  permission requests. Screens that block an outdated version stay.
+- **Hide Google One banners** never fills the banner view model's two Compose states.
+- **Hide Gemini** makes the account's `GenAiSettings` read as off.
+
+The last three can't be seen in an account that gets no promos or Gemini, so they are only checked in the code.
 
 The file menu is missing from `uiautomator dump`; use a screenshot to tap in it. The emulator test only starts the
 app: signing in needs MicroG-RE with an account, so try changes on a phone, with a file made for the test.
