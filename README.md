@@ -3,6 +3,7 @@
 [![Latest release](https://img.shields.io/github/v/release/JoFSlash/morphe-patches?label=release)](https://github.com/JoFSlash/morphe-patches/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/JoFSlash/morphe-patches/total)](https://github.com/JoFSlash/morphe-patches/releases)
 [![License](https://img.shields.io/github/license/JoFSlash/morphe-patches)](LICENSE)
+[![Support: Buy Me a Coffee](https://img.shields.io/badge/support-Buy%20Me%20a%20Coffee-ffdd00?logo=buymeacoffee&logoColor=white)](https://buymeacoffee.com/jofslash)
 
 Patches for Android apps, applied with [Morphe](https://morphe.software). One patch source for all of them: add it
 once in Morphe Manager and pick the app you want to patch. No root needed.
