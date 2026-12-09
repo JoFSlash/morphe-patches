@@ -1,13 +1,16 @@
-package app.jofslash.patches.listonic.shared
+package app.jofslash.patches.shared
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 /**
- * The methods of [classType] (as "Lcom/l/...;") that [matches] picks. Throws when the class or
+ * The methods of [classType] (as "Lcom/example/...;") that [matches] picks. Throws when the class or
  * every such method is gone, so a changed app fails loudly instead of being patched halfway.
  */
 internal fun BytecodePatchContext.methodsWhere(
@@ -42,6 +45,26 @@ internal fun BytecodePatchContext.methodOf(
     return methods.single()
 }
 
+/**
+ * The getters of [classType] that only read its field [fieldName] (iget-object, return-object):
+ * how a field renamed by R8 is still reached when its getter keeps a known name pattern.
+ */
+internal fun BytecodePatchContext.fieldGettersOf(classType: String, fieldName: String): List<MutableMethod> {
+    val classDef = mutableClassDefByOrNull(classType)
+        ?: throw PatchException("Couldn't find the class $classType")
+    val getters = classDef.methods.filter { method ->
+        if (method.parameterTypes.isNotEmpty() || AccessFlags.STATIC.isSet(method.accessFlags)) return@filter false
+        val instructions = method.implementation?.instructions?.toList() ?: return@filter false
+        if (instructions.size != 2) return@filter false
+        val read = instructions[0]
+        read.opcode == Opcode.IGET_OBJECT &&
+                ((read as ReferenceInstruction).reference as FieldReference).name == fieldName &&
+                instructions[1].opcode == Opcode.RETURN_OBJECT
+    }
+    if (getters.isEmpty()) throw PatchException("Couldn't find a getter of $classType->$fieldName")
+    return getters
+}
+
 /** Makes the method return at once: void methods just return, others return null, false or 0. */
 internal fun MutableMethod.returnEarly() {
     val smali = when (returnType) {
@@ -51,6 +74,18 @@ internal fun MutableMethod.returnEarly() {
         else -> "const/4 v0, 0x0\nreturn-object v0"
     }
     addInstructions(0, smali)
+}
+
+/**
+ * Makes a Kotlin suspend method (Java return type Object) complete at once with Unit, so the
+ * coroutine finishes right away and does nothing. Safer than returning null for a suspend fun whose
+ * result is Unit: the caller gets a real Unit instead of a null that a checkcast could reject.
+ */
+internal fun MutableMethod.returnUnit() {
+    if (returnType != "Ljava/lang/Object;") {
+        throw PatchException("$definingClass->$name doesn't return Object (not a suspend Unit method)")
+    }
+    addInstructions(0, "sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;\nreturn-object v0")
 }
 
 /** Makes a method that returns an int always return [value]. */
@@ -68,7 +103,10 @@ internal fun MutableMethod.returnBoolean(value: Boolean) {
 /** Whether this method is static. */
 internal fun MutableMethod.isStatic(): Boolean = AccessFlags.STATIC.isSet(accessFlags)
 
-/** Throws unless the method has at least [count] registers besides its parameters, for added code. */
+/**
+ * Throws unless the method has at least [count] registers that aren't parameters, so code added at
+ * its start can use v0 .. v(count - 1) without overwriting a parameter.
+ */
 internal fun MutableMethod.requireLocalRegisters(count: Int) {
     val implementation = implementation ?: throw PatchException("$definingClass->$name has no code")
     val parameterRegisters = parameterTypes.sumOf { if (it.toString() == "J" || it.toString() == "D") 2 else 1 } +
@@ -76,4 +114,19 @@ internal fun MutableMethod.requireLocalRegisters(count: Int) {
     if (implementation.registerCount - parameterRegisters < count) {
         throw PatchException("$definingClass->$name has fewer than $count free registers")
     }
+}
+
+/** Sets the boolean parameter number [index] (0 is the first, not counting this) to false at the start. */
+internal fun MutableMethod.clearBooleanParameter(index: Int) {
+    if (parameterTypes.getOrNull(index)?.toString() != "Z") {
+        throw PatchException("$definingClass->$name: parameter $index isn't a boolean")
+    }
+    // p0 is this in an instance method, so the parameters start at p1 there.
+    val static = AccessFlags.STATIC.isSet(accessFlags)
+    val register = index + if (static) 0 else 1
+    // Every earlier parameter here takes one register (no long or double before it).
+    if (parameterTypes.take(index).any { it.toString() == "J" || it.toString() == "D" }) {
+        throw PatchException("$definingClass->$name: a wide parameter comes before parameter $index")
+    }
+    addInstructions(0, "const/16 p$register, 0x0")
 }
