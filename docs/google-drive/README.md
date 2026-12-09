@@ -42,6 +42,58 @@ those.
 ## Patches
 
 <!-- PATCHES_START -->
+Version 1.14.0, 11 patches. Supported Google Drive versions: 2.26.492.0.all.alldpi.
+
+<details>
+<summary><b>App</b> (3)</summary>
+
+Signing in, the tab Drive opens on and how it looks.
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Black theme | off | Makes the background and the file list pure black instead of dark gray in the dark theme, which saves battery on OLED screens. Buttons and menus keep their colors. |
+| GmsCore support | on | Installs the patched app next to the official Drive, which can't be replaced because it is a system app on most phones, and signs in through MicroG-RE instead of Google Play services. Needs MicroG-RE installed, with your Google account added to it. The patched app doesn't work without this patch. Options: App name. |
+| Start tab | on | Always opens Drive on the Files tab, instead of the tab that was open last (Home at first). Another tab can be chosen in the patch's options. Options: Tab. |
+
+</details>
+
+<details>
+<summary><b>Layout</b> (3)</summary>
+
+Buttons and tabs you don't use.
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Hide Get more storage | on | Hides the Get more storage button in the side menu. How much space is used stays. |
+| Hide scan button | off | Hides the camera button above the + button. Scanning stays in the + menu. |
+| Hide tabs | off | Hides the Home and Starred tabs in the bottom bar. Which tabs are hidden can be changed in the patch's options; Files always stays. Options: Hide Home, Hide Starred, Hide Shared. |
+
+</details>
+
+<details>
+<summary><b>Ads and promos</b> (3)</summary>
+
+Google One banners, pop-ups and Gemini.
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Hide Gemini | off | Hides Ask Gemini, summaries and Gemini's other features, as in accounts that don't have them. |
+| Hide Google One banners | on | Hides the Google One banners about storage above the file lists. Drive's side menu still shows how much space is used. |
+| Hide promos | on | Hides the pop-ups and tips about Drive's features, requests to rate the app and reminders to update it. |
+
+</details>
+
+<details>
+<summary><b>Privacy</b> (2)</summary>
+
+A lock for the app and fewer permissions.
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| App lock | off | Asks for your fingerprint, face or the phone's PIN when Drive is opened, and hides it in the recent apps' preview on Android 13 or newer. Only locks this app: the official Drive and Android's file picker still show the files. Options: Lock again. |
+| Remove unneeded permissions | off | Removes access to the phone's contacts and to Gmail's data. Sharing doesn't suggest people from the phone's contacts any more. |
+
+</details>
 <!-- PATCHES_END -->
 
 ## FAQ
