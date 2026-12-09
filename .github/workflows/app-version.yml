@@ -268,6 +268,37 @@ jobs:
 
       - name: Patch, install and start
         if: steps.apk.outputs.result == 'ok'
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          CHECK_FLAGS: ${{ needs.settings.outputs.check_flags }}
+        with:
+          api-level: ${{ needs.settings.outputs.emulator_api }}
+          channel: stable
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: python3 .github/scripts/check_app.py "$APP" "$RUNNER_TEMP/$APP.$FILE" --cli "$RUNNER_TEMP/morphe-cli.jar" --install $CHECK_FLAGS --adb adb > "$RUNNER_TEMP/check.txt" 2>&1 || touch "$RUNNER_TEMP/check.failed"
+
+      # When the emulator went away during the check (adb lost the device, no answer), not the patches
+      # or the app, the check runs once more on a new emulator before anything is reported.
+      - name: Look at why the check failed
+        id: lost
+        if: steps.apk.outputs.result == 'ok'
+        run: |
+          # No check.txt: the emulator never started, so the check didn't run.
+          if [ ! -f "$RUNNER_TEMP/check.txt" ] || { [ -f "$RUNNER_TEMP/check.failed" ] && python3 .github/scripts/emulator_run.py --lost "$RUNNER_TEMP/check.txt"; }; then
+            echo "::warning::The emulator failed, not the app: trying once more on a new emulator."
+            if [ -f "$RUNNER_TEMP/check.txt" ]; then
+              cat "$RUNNER_TEMP/check.txt"
+              mv "$RUNNER_TEMP/check.txt" "$RUNNER_TEMP/check-first.txt"
+            fi
+            rm -f "$RUNNER_TEMP/check.failed"
+            echo "retry=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Patch, install and start on a new emulator
+        if: steps.lost.outputs.retry == 'true'
         uses: reactivecircus/android-emulator-runner@v2
         env:
           CHECK_FLAGS: ${{ needs.settings.outputs.check_flags }}
