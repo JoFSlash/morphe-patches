@@ -1,6 +1,6 @@
 package app.jofslash.patches.viber.notifications
 
-import app.jofslash.patches.shared.sendOfficialCertToFirebase
+import app.jofslash.patches.shared.sendOfficialCertToGoogle
 import app.jofslash.patches.viber.shared.Constants.COMPATIBILITY_VIBER
 import app.jofslash.patches.viber.shared.Constants.SIGNATURE
 import app.morphe.patcher.patch.PatchException
@@ -17,6 +17,6 @@ val fixPushNotificationsPatch = bytecodePatch(
     compatibleWith(COMPATIBILITY_VIBER)
 
     execute {
-        if (sendOfficialCertToFirebase(SIGNATURE) == 0) throw PatchException("Firebase Installations not found")
+        if (sendOfficialCertToGoogle(SIGNATURE) == 0) throw PatchException("No X-Android-Cert header found")
     }
 }
