@@ -46,6 +46,8 @@ get in each other's way:
   lists from these files (`.github/scripts/sync_apps.py`). None of the workflows name the apps, so a new
   app needs no workflow of its own.
 - `docs/<app>/README.md` and `docs/<app>/CONTRIBUTING.md`.
+- `docs/<app>/icon.png`: the app's icon from its Play Store page, 128 × 128 PNG, shown next to its name in
+  the README table.
 
 ## Building
 
