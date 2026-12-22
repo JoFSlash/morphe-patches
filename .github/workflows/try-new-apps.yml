@@ -43,6 +43,7 @@ jobs:
         include: ${{ fromJSON(needs.build.outputs.matrix) }}
     env:
       APP: ${{ matrix.app }}
+      RESIGN_ONLY: ${{ matrix.resign }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
@@ -82,7 +83,3 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: bash .github/try-app.sh "$APP"
-      - name: Keep the screenshots and logs
-        if: always()
-        uses: actions/upload-artifact@v7
-        with: { name: 'shots-${{ matrix.app }}-${{ matrix.api }}', path: shots, retention-days: 7, if-no-files-found: ignore }

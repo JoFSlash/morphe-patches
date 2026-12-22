@@ -20,10 +20,6 @@
   "api": "34"
  },
  {
-  "app": "dramabox",
-  "api": "34"
- },
- {
   "app": "temp-mail",
   "api": "34"
  },
@@ -49,10 +45,6 @@
  },
  {
   "app": "truecaller",
-  "api": "34"
- },
- {
-  "app": "mx-player",
   "api": "34"
  },
  {
@@ -126,5 +118,33 @@
  {
   "app": "beeper",
   "api": "30"
+ },
+ {
+  "app": "proton-pass",
+  "api": "34"
+ },
+ {
+  "app": "line",
+  "api": "30"
+ },
+ {
+  "app": "dramabox",
+  "api": "34",
+  "resign": "1"
+ },
+ {
+  "app": "mx-player",
+  "api": "34",
+  "resign": "1"
+ },
+ {
+  "app": "temp-mail",
+  "api": "34",
+  "resign": "1"
+ },
+ {
+  "app": "zedge",
+  "api": "34",
+  "resign": "1"
  }
 ]
