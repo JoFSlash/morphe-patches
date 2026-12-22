@@ -56,11 +56,13 @@ def label(app):
 
 
 def icon(app):
-    """The app's icon in front of its name, from docs/<app>/icon.png next to its page, if it has one."""
+    """The app's icon in front of its name, from docs/<app>/icon.png next to its page, if it has one.
+    It links to the app's patches page."""
     path = Path(app["docs"]).parent / "icon.png"
     if not (ROOT / path).exists():
         return ""
-    return f'<img src="{path.as_posix()}" width="32" height="32" alt="" align="center"> '
+    return (f'<a href="{app["docs"]}"><img src="{path.as_posix()}" width="32" height="32" '
+            f'alt="{app["name"]} patches" align="center"></a> ')
 
 
 def readme_table(all_apps):
