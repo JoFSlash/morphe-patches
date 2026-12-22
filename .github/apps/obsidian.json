@@ -43,7 +43,8 @@
   "checks": {
     "grant": [
       "android.permission.POST_NOTIFICATIONS"
-    ]
+    ],
+    "screen": "Create a vault"
   },
   "check": [
     "python3 .github/scripts/check_app.py obsidian \"$APK\" --cli \"$CLI\" --install --expect-screen --compare-original --adb adb"

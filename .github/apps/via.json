@@ -43,7 +43,8 @@
   "checks": {
     "grant": [
       "android.permission.POST_NOTIFICATIONS"
-    ]
+    ],
+    "screen": "Terms of use"
   },
   "check": [
     "python3 .github/scripts/check_app.py via \"$APK\" --cli \"$CLI\" --install --expect-screen --compare-original --adb adb"

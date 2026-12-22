@@ -59,6 +59,9 @@
     "emulator_api": 30,
     "check_flags": "--expect-screen",
     "shows": "shows its own screen",
-    "phone_test": "try signing in, a chat and a call on a phone: the emulator test only starts the app."
+    "phone_test": "try signing in, a chat and a call on a phone: the emulator test only starts the app.",
+    "more_cert_sha256": [
+      "e6e8036e01234e919fbe9cf9ea5d210435cfc0542328641aa70a018f52f63cf8"
+    ]
   }
 }
