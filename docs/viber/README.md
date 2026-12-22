@@ -27,6 +27,28 @@ See [Updating](../../README.md#updating) for new versions.
 ## Patches
 
 <!-- PATCHES_START -->
+Version 1.16.0, 3 patches. Supported Viber versions: 29.9.0.0.
+
+<details>
+<summary><b>Privacy</b> (2)</summary>
+
+Trackers and permissions. They change nothing you see.
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Block tracking | on | Turns off Google Analytics for Firebase, Crashlytics' crash reports, the Facebook SDK's automatic events and Adjust. |
+| Remove unneeded permissions | on | Removes the permissions that only serve ads: the advertising ID and Android's ad services. |
+
+</details>
+
+<details>
+<summary><b>App</b> (1)</summary>
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Fix push notifications | on | Makes messages and calls show up while Viber is closed. Viber's Firebase key only accepts the official app's signature, so a patched app never gets a push token. |
+
+</details>
 <!-- PATCHES_END -->
 
 ## License

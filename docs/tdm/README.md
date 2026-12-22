@@ -27,6 +27,30 @@ See [Updating](../../README.md#updating) for new versions.
 ## Patches
 
 <!-- PATCHES_START -->
+Version 1.16.0, 3 patches. Supported TDM versions: 2.2.4.
+
+<details>
+<summary><b>Interface</b> (1)</summary>
+
+What pops up in the app.
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Hide rating prompts | on | Stops Google Play's "rate this app" window from opening inside the app. |
+
+</details>
+
+<details>
+<summary><b>Privacy</b> (2)</summary>
+
+Trackers and permissions. They change nothing you see.
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Block tracking | on | Turns off Google Analytics for Firebase and Crashlytics' crash reports. |
+| Remove unneeded permissions | on | Removes the permissions that only serve ads: the advertising ID and Android's ad services. |
+
+</details>
 <!-- PATCHES_END -->
 
 ## License

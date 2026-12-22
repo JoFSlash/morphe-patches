@@ -27,6 +27,18 @@ See [Updating](../../README.md#updating) for new versions.
 ## Patches
 
 <!-- PATCHES_START -->
+Version 1.16.0, 1 patches. Supported Files by Google versions: 1.13615.1043354034.0-release.
+
+<details>
+<summary><b>Privacy</b> (1)</summary>
+
+Trackers. They change nothing you see.
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Block tracking | on | Turns off Google Analytics for Firebase. |
+
+</details>
 <!-- PATCHES_END -->
 
 ## License

@@ -27,6 +27,41 @@ See [Updating](../../README.md#updating) for new versions.
 ## Patches
 
 <!-- PATCHES_START -->
+Version 1.16.0, 4 patches. Supported Yahoo Mail versions: 26.49.3.
+
+<details>
+<summary><b>Ads</b> (1)</summary>
+
+Ads inside the app.
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Hide Google ads | on | Stops Google's ads from loading. Ads from Yahoo Mail's own servers and other networks can still show. Paid features stay as they are. |
+
+</details>
+
+<details>
+<summary><b>Interface</b> (1)</summary>
+
+What pops up in the app.
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Hide rating prompts | on | Stops Google Play's "rate this app" window from opening inside the app. |
+
+</details>
+
+<details>
+<summary><b>Privacy</b> (2)</summary>
+
+Trackers and permissions. They change nothing you see.
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Block tracking | on | Turns off Google Analytics for Firebase and Crashlytics' crash reports. |
+| Remove unneeded permissions | on | Removes the permissions that only serve ads: the advertising ID and Android's ad services. |
+
+</details>
 <!-- PATCHES_END -->
 
 ## License

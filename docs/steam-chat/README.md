@@ -27,6 +27,42 @@ See [Updating](../../README.md#updating) for new versions.
 ## Patches
 
 <!-- PATCHES_START -->
+Version 1.16.0, 5 patches. Supported Steam Chat versions: 1.1.
+
+<details>
+<summary><b>Look</b> (1)</summary>
+
+How the app looks.
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Black theme | on | Makes the dark gray backgrounds of the app black. Bars, fields and borders stay a very dark gray, so they can still be told apart. |
+
+</details>
+
+<details>
+<summary><b>Privacy</b> (3)</summary>
+
+What the app sends and what it may use.
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Block error reports | on | Stops the app from sending reports about its own errors to Valve. |
+| Hide typing | off | Doesn't tell a friend that you are typing a message to them. You still see when they type. |
+| Remove unneeded permissions | on | Removes the permissions the chat doesn't need: the phone's state, changing system settings and the Google Play install referrer. The camera, microphone, photos and notifications stay. |
+
+</details>
+
+<details>
+<summary><b>App</b> (1)</summary>
+
+Installing next to the official app.
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Clone app | off | Changes the package name, so the patched app installs next to the official Steam Chat app instead of replacing it. Push notifications and chat links may not work in the clone. Options: Package name, App name. |
+
+</details>
 <!-- PATCHES_END -->
 
 ## License

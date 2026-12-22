@@ -27,6 +27,30 @@ See [Updating](../../README.md#updating) for new versions.
 ## Patches
 
 <!-- PATCHES_START -->
+Version 1.16.0, 3 patches. Supported MCPEDL versions: 2.4.7.
+
+<details>
+<summary><b>Ads</b> (1)</summary>
+
+Ads inside the app.
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Hide ads | on | Stops the banners, native and full-screen ads from loading. Ads you start yourself for a reward still work. Paid features stay as they are. |
+
+</details>
+
+<details>
+<summary><b>Privacy</b> (2)</summary>
+
+Trackers and permissions. They change nothing you see.
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Block tracking | on | Turns off Google Analytics for Firebase. |
+| Remove unneeded permissions | on | Removes the permissions that only serve ads: the advertising ID and Android's ad services. |
+
+</details>
 <!-- PATCHES_END -->
 
 ## License

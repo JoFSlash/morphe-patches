@@ -27,6 +27,29 @@ See [Updating](../../README.md#updating) for new versions.
 ## Patches
 
 <!-- PATCHES_START -->
+Version 1.16.0, 2 patches. Supported Simkl Lists versions: 1.6.1.
+
+<details>
+<summary><b>Interface</b> (1)</summary>
+
+What pops up in the app.
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Hide rating prompts | on | Stops Google Play's "rate this app" window from opening inside the app. |
+
+</details>
+
+<details>
+<summary><b>Privacy</b> (1)</summary>
+
+Trackers. They change nothing you see.
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Block tracking | on | Turns off Google Analytics for Firebase. |
+
+</details>
 <!-- PATCHES_END -->
 
 ## License

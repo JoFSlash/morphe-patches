@@ -27,6 +27,29 @@ See [Updating](../../README.md#updating) for new versions.
 ## Patches
 
 <!-- PATCHES_START -->
+Version 1.16.0, 2 patches. Supported 1DM versions: 21.0.
+
+<details>
+<summary><b>Ads</b> (1)</summary>
+
+Ads inside the app.
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Hide ads | on | Stops the banners, native and full-screen ads from loading. Ads you start yourself for a reward still work. Paid features stay as they are. |
+
+</details>
+
+<details>
+<summary><b>Privacy</b> (1)</summary>
+
+Permissions.
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Remove unneeded permissions | on | Removes the permissions that only serve ads: the advertising ID and Android's ad services. |
+
+</details>
 <!-- PATCHES_END -->
 
 ## License

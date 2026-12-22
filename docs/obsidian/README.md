@@ -27,6 +27,18 @@ See [Updating](../../README.md#updating) for new versions.
 ## Patches
 
 <!-- PATCHES_START -->
+Version 1.16.0, 1 patches. Supported Obsidian versions: 1.15.1.
+
+<details>
+<summary><b>Interface</b> (1)</summary>
+
+What pops up in the app.
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Hide rating prompts | on | Stops Google Play's "rate this app" window from opening inside the app. |
+
+</details>
 <!-- PATCHES_END -->
 
 ## License

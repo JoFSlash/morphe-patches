@@ -30,6 +30,39 @@ See [Updating](../../README.md#updating) for new versions.
 ## Patches
 
 <!-- PATCHES_START -->
+Version 1.16.0, 4 patches. Supported TradingView versions: 1.20.88.2.1002635.
+
+<details>
+<summary><b>Ads</b> (1)</summary>
+
+Ads inside the app.
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Hide ads | on | Stops the ad banners from loading. Paid features stay as they are. |
+
+</details>
+
+<details>
+<summary><b>Privacy</b> (2)</summary>
+
+Trackers and permissions. They change nothing you see.
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Block tracking | on | Turns off Google Analytics for Firebase and Crashlytics' crash reports. |
+| Remove unneeded permissions | on | Removes the permissions that only serve ads: the advertising ID and Android's ad services. |
+
+</details>
+
+<details>
+<summary><b>App</b> (1)</summary>
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| GmsCore support | on | Makes signing in with Google and push notifications work through MicroG-RE instead of Google Play services. A patched app can't sign in with Google through Play services, because it is no longer signed by its maker. Needs MicroG-RE installed, with your Google account added to it; without it, every other way to sign in still works. |
+
+</details>
 <!-- PATCHES_END -->
 
 ## License
