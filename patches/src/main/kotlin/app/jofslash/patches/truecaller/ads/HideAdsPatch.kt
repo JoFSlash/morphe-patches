@@ -7,7 +7,7 @@ import app.morphe.patcher.patch.bytecodePatch
 @Suppress("unused")
 val hideAdsPatch = bytecodePatch(
     name = "Hide Google ads",
-    description = "Stops Google's ads from loading, also the ones you watch for a reward. Truecaller's own ads can still show. Paid features stay as they are.",
+    description = "Stops Google's ads from loading, also the ones you watch for a reward. Truecaller's own ads and other networks' can still show. Paid features stay as they are.",
     default = true
 ) {
     category("Ads")

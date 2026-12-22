@@ -31,15 +31,15 @@
     "note": "MEGA 16.16(263310231)(c5321e722c) needs Android 9 (minSdk 28). The tested file has ARM code, which the emulator translates.",
     "pull_request": [
       {
-        "api": "34",
-        "android": "14",
+        "api": "36",
+        "android": "16",
         "channel": "stable"
       }
     ],
     "full": [
       {
-        "api": "34",
-        "android": "14",
+        "api": "36",
+        "android": "16",
         "channel": "stable"
       }
     ]
@@ -61,7 +61,7 @@
     "file": "apks",
     "cert_sha256": "b7f9372b649f4c9d03f4cbc74c37b218e94b03cdf95fd8142d76225fe62393d9",
     "signer": "Mega Limited",
-    "emulator_api": 34,
+    "emulator_api": 36,
     "check_flags": "--expect-screen",
     "shows": "shows its own screen",
     "phone_test": "try the cloud drive, an upload and a download on a phone: the emulator test only starts the app."
