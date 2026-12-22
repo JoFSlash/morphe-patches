@@ -1,3 +1,9 @@
+## [1.17.1](https://github.com/JoFSlash/morphe-patches/compare/v1.17.0...v1.17.1) (2026-12-22)
+
+### Bug fixes
+
+* **Soul Browser:** Dark mode darkens web pages again ([#167](https://github.com/JoFSlash/morphe-patches/issues/167)) ([bca2bdc](https://github.com/JoFSlash/morphe-patches/commit/bca2bdc3ba7b2e00940fb095569867b75be8584a))
+
 ## [1.17.0](https://github.com/JoFSlash/morphe-patches/compare/v1.16.0...v1.17.0) (2026-12-22)
 
 ### New features

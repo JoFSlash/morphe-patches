@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-22T15:05:50",
-  "description": "## [1.17.0](https://github.com/JoFSlash/morphe-patches/compare/v1.16.0...v1.17.0) (2026-12-22)\n\n### New features\n\n* **Photoroom:** Fix the home screen and sign in with Google ([#166](https://github.com/JoFSlash/morphe-patches/issues/166)) ([a12578d](https://github.com/JoFSlash/morphe-patches/commit/a12578d17a81f23a64f8a3e23847a98b701d27d7))",
-  "download_url": "https://github.com/JoFSlash/morphe-patches/releases/download/v1.17.0/patches-1.17.0.mpp",
+  "created_at": "2026-12-22T15:55:12",
+  "description": "## [1.17.1](https://github.com/JoFSlash/morphe-patches/compare/v1.17.0...v1.17.1) (2026-12-22)\n\n### Bug fixes\n\n* **Soul Browser:** Dark mode darkens web pages again ([#167](https://github.com/JoFSlash/morphe-patches/issues/167)) ([bca2bdc](https://github.com/JoFSlash/morphe-patches/commit/bca2bdc3ba7b2e00940fb095569867b75be8584a))",
+  "download_url": "https://github.com/JoFSlash/morphe-patches/releases/download/v1.17.1/patches-1.17.1.mpp",
   "signature_download_url": "",
-  "version": "1.17.0",
+  "version": "1.17.1",
   "public_key": "6o26XXb4INiEloW0QBZMMvS5LpprhmdRvqs1F/4sLbQ="
 }

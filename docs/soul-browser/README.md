@@ -27,7 +27,7 @@ See [Updating](../../README.md#updating) for new versions.
 ## Patches
 
 <!-- PATCHES_START -->
-Version 1.17.0, 2 patches. Supported Soul Browser versions: 1.4.86.
+Version 1.17.1, 3 patches. Supported Soul Browser versions: 1.4.86.
 
 <details>
 <summary><b>Ads</b> (1)</summary>
@@ -48,6 +48,15 @@ Permissions.
 | Patch | Default | What it does |
 | --- | --- | --- |
 | Remove unneeded permissions | on | Removes the permissions that only serve ads: the advertising ID and Android's ad services. |
+
+</details>
+
+<details>
+<summary><b>Web</b> (1)</summary>
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Fix dark web pages | on | Makes "Dark mode" darken web pages in the patched app. The WebView doesn't darken them for the patched app, so Soul Browser darkens them itself, as it does on older WebViews. |
 
 </details>
 <!-- PATCHES_END -->

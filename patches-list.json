@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.17.0",
+  "version": "1.17.1",
   "patches": [
     {
       "name": "AMOLED dark mode",
@@ -4093,6 +4093,40 @@
           "targets": [
             {
               "version": "2026.51.02",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Fix dark web pages",
+      "description": "Makes \"Dark mode\" darken web pages in the patched app. The WebView doesn't darken them for the patched app, so Soul Browser darkens them itself, as it does on older WebViews.",
+      "default": true,
+      "category": "Web",
+      "compatiblePackages": [
+        {
+          "packageName": "com.mycompany.app.soulbrowser",
+          "name": "Soul Browser",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#4A90E2",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.4.86",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,

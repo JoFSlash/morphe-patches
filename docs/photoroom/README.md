@@ -30,7 +30,7 @@ See [Updating](../../README.md#updating) for new versions.
 ## Patches
 
 <!-- PATCHES_START -->
-Version 1.17.0, 5 patches. Supported Photoroom versions: 2026.51.02.
+Version 1.17.1, 5 patches. Supported Photoroom versions: 2026.51.02.
 
 <details>
 <summary><b>Interface</b> (1)</summary>

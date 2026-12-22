@@ -27,7 +27,7 @@ See [Updating](../../README.md#updating) for new versions.
 ## Patches
 
 <!-- PATCHES_START -->
-Version 1.17.0, 2 patches. Supported 1DM versions: 21.0.
+Version 1.17.1, 2 patches. Supported 1DM versions: 21.0.
 
 <details>
 <summary><b>Ads</b> (1)</summary>
