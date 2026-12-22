@@ -59,6 +59,9 @@
     "emulator_api": 34,
     "check_flags": "--expect-screen",
     "shows": "shows its own screen",
-    "phone_test": "try a device and a camera on a phone: the emulator test only starts the app."
+    "phone_test": "try a device and a camera on a phone: the emulator test only starts the app.",
+    "more_cert_sha256": [
+      "38eff43efb59313414fb442cee16399d48452e3c4b016cc1f2d073e815e243d7"
+    ]
   }
 }

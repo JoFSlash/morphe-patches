@@ -10,7 +10,7 @@
     ],
     "intro": {
       "Ads": "Ads inside the app.",
-      "Privacy": "Trackers and permissions. They change nothing you see."
+      "Privacy": "Permissions."
     }
   },
   "store": "https://play.google.com/store/apps/details?id=idm.internet.download.manager",
