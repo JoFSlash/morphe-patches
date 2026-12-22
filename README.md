@@ -9,21 +9,27 @@ Patches for Android apps, applied with [Morphe](https://morphe.software). One pa
 once in Morphe Manager and pick the app you want to patch. No root needed.
 
 <!-- APPS_START -->
-| App | What the patches do | Details |
-| --- | --- | --- |
-| <a href="docs/booking/README.md"><img src="docs/booking/icon.png" width="32" height="32" alt="Booking.com patches" align="center"></a> [Booking.com](https://play.google.com/store/apps/details?id=com.booking) | Compare the price with the hotel's own website, watch prices, check crossed-out prices and reviews, and take out scarcity messages, sponsored results and upsells. | [Booking.com patches](docs/booking/README.md) |
-| <a href="docs/google-drive/README.md"><img src="docs/google-drive/icon.png" width="32" height="32" alt="Google Drive patches" align="center"></a> [Google Drive](https://play.google.com/store/apps/details?id=com.google.android.apps.docs) | A second Drive next to the official one, signed in through MicroG-RE, that opens on your files, with an app lock, a pure black theme and fewer promos. | [Google Drive patches](docs/google-drive/README.md) |
-| <a href="docs/google-health/README.md"><img src="docs/google-health/icon.png" width="32" height="32" alt="Google Health patches" align="center"></a> [Google Health](https://play.google.com/store/apps/details?id=com.fitbit.FitbitMobile) (Fitbit) | Sign in through MicroG-RE instead of Google Play services, no surveys or nags, a black theme, screenshots on every screen, and a clone next to the official app. | [Google Health patches](docs/google-health/README.md) |
-| <a href="docs/imdb/README.md"><img src="docs/imdb/icon.png" width="32" height="32" alt="IMDb patches" align="center"></a> [IMDb](https://play.google.com/store/apps/details?id=com.imdb.mobile) | Remove the ads from the movie and TV database and stop its third-party trackers (comScore, Branch, Pinpoint, clickstream), without an account. | [IMDb patches](docs/imdb/README.md) |
-| <a href="docs/kaloricke-tabulky/README.md"><img src="docs/kaloricke-tabulky/icon.png" width="32" height="32" alt="Kalorické Tabulky patches" align="center"></a> [Kalorické Tabulky](https://play.google.com/store/apps/details?id=cz.psc.android.kaloricketabulky) | Remove ads, Premium pop-ups, rating prompts and trackers from the calorie and food diary, and sign in with Google through MicroG-RE. | [Kalorické Tabulky patches](docs/kaloricke-tabulky/README.md) |
-| <a href="docs/listonic/README.md"><img src="docs/listonic/icon.png" width="32" height="32" alt="Listonic patches" align="center"></a> [Listonic](https://play.google.com/store/apps/details?id=com.l) | Remove the ads, sale campaigns, rating prompts and trackers from the grocery shopping list, and sign in with Google through MicroG-RE. | [Listonic patches](docs/listonic/README.md) |
-| <a href="docs/quora/README.md"><img src="docs/quora/icon.png" width="32" height="32" alt="Quora patches" align="center"></a> [Quora](https://play.google.com/store/apps/details?id=com.quora.android) | Remove ads and tracking, and hide what you don't use: AI answers, Quora+ paywalls, suggestions, counts, old answers. | [Quora patches](docs/quora/README.md) |
-| <a href="docs/speedtest/README.md"><img src="docs/speedtest/icon.png" width="32" height="32" alt="Speedtest patches" align="center"></a> [Speedtest](https://play.google.com/store/apps/details?id=org.zwanoo.android.speedtest) (Ookla) | Remove the ads from the internet speed test and stop its third-party trackers (Appvestor, CellRebel), without an account. | [Speedtest patches](docs/speedtest/README.md) |
-| <a href="docs/steam/README.md"><img src="docs/steam/icon.png" width="32" height="32" alt="Steam patches" align="center"></a> [Steam](https://play.google.com/store/apps/details?id=com.valvesoftware.android.steam.community) | Black store and community pages, lowest prices, ProtonDB ratings and links on game pages, no trailers that start by themselves and fewer recommendations. | [Steam patches](docs/steam/README.md) |
-| <a href="docs/thecryptoapp/README.md"><img src="docs/thecryptoapp/icon.png" width="32" height="32" alt="The Crypto App patches" align="center"></a> [The Crypto App](https://play.google.com/store/apps/details?id=com.crypter.cryptocyrrency) (TrustSwap) | Hide the ads, and add your own price alerts (price or 24h change), a chart and a local portfolio, with free public prices and no account. | [The Crypto App patches](docs/thecryptoapp/README.md) |
-| <a href="docs/wikipedia/README.md"><img src="docs/wikipedia/icon.png" width="32" height="32" alt="Wikipedia patches" align="center"></a> [Wikipedia](https://play.google.com/store/apps/details?id=org.wikipedia) (Wikimedia Foundation) | Hide the fundraising banners and pop-up prompts, and stop the usage analytics and the install ID sent with every request, without an account. | [Wikipedia patches](docs/wikipedia/README.md) |
-| <a href="docs/yalla-shoot/README.md"><img src="docs/yalla-shoot/icon.png" width="32" height="32" alt="Yalla Shoot patches" align="center"></a> [Yalla Shoot](https://play.google.com/store/apps/details?id=com.yallagroup.yallashoot) (Yalla Group) | Remove the ads from the live football scores app and keep its Firebase tracking off, without an account. | [Yalla Shoot patches](docs/yalla-shoot/README.md) |
-| <a href="docs/youtubekids/README.md"><img src="docs/youtubekids/icon.png" width="32" height="32" alt="YouTube Kids patches" align="center"></a> [YouTube Kids](https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.kids) | Play YouTube Kids through MicroG-RE without its video ads, watch statistics and tracking pings, without an account. | [YouTube Kids patches](docs/youtubekids/README.md) |
+<table>
+<tr>
+  <td align="center" width="120"><a href="docs/booking/README.md"><img src="docs/booking/icon.png" width="64" height="64" alt=""><br>Booking.com</a></td>
+  <td align="center" width="120"><a href="docs/google-drive/README.md"><img src="docs/google-drive/icon.png" width="64" height="64" alt=""><br>Google Drive</a></td>
+  <td align="center" width="120"><a href="docs/google-health/README.md"><img src="docs/google-health/icon.png" width="64" height="64" alt=""><br>Google Health</a></td>
+  <td align="center" width="120"><a href="docs/imdb/README.md"><img src="docs/imdb/icon.png" width="64" height="64" alt=""><br>IMDb</a></td>
+  <td align="center" width="120"><a href="docs/kaloricke-tabulky/README.md"><img src="docs/kaloricke-tabulky/icon.png" width="64" height="64" alt=""><br>Kalorické Tabulky</a></td>
+  <td align="center" width="120"><a href="docs/listonic/README.md"><img src="docs/listonic/icon.png" width="64" height="64" alt=""><br>Listonic</a></td>
+</tr>
+<tr>
+  <td align="center" width="120"><a href="docs/quora/README.md"><img src="docs/quora/icon.png" width="64" height="64" alt=""><br>Quora</a></td>
+  <td align="center" width="120"><a href="docs/speedtest/README.md"><img src="docs/speedtest/icon.png" width="64" height="64" alt=""><br>Speedtest</a></td>
+  <td align="center" width="120"><a href="docs/steam/README.md"><img src="docs/steam/icon.png" width="64" height="64" alt=""><br>Steam</a></td>
+  <td align="center" width="120"><a href="docs/thecryptoapp/README.md"><img src="docs/thecryptoapp/icon.png" width="64" height="64" alt=""><br>The Crypto App</a></td>
+  <td align="center" width="120"><a href="docs/wikipedia/README.md"><img src="docs/wikipedia/icon.png" width="64" height="64" alt=""><br>Wikipedia</a></td>
+  <td align="center" width="120"><a href="docs/yalla-shoot/README.md"><img src="docs/yalla-shoot/icon.png" width="64" height="64" alt=""><br>Yalla Shoot</a></td>
+</tr>
+<tr>
+  <td align="center" width="120"><a href="docs/youtubekids/README.md"><img src="docs/youtubekids/icon.png" width="64" height="64" alt=""><br>YouTube Kids</a></td>
+</tr>
+</table>
 <!-- APPS_END -->
 
 Each app's page lists its patches, the supported app versions and what to know before you install.
