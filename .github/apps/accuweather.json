@@ -28,7 +28,7 @@
     "file": "accuweather.apks"
   },
   "android": {
-    "note": "AccuWeather 21.2.2-1-rc needs Android 10 (minSdk 29). The tested file has ARM code, which the emulator translates.",
+    "note": "AccuWeather 21.2.3-1-rc needs Android 10 (minSdk 29). The tested file has ARM code, which the emulator translates.",
     "pull_request": [
       {
         "api": "34",
