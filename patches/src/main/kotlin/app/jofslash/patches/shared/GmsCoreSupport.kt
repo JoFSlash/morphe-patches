@@ -13,6 +13,7 @@ package app.jofslash.patches.shared
 import app.jofslash.patches.shared.GmsCoreLists.ACTIONS
 import app.jofslash.patches.shared.GmsCoreLists.AUTHORITIES
 import app.jofslash.patches.shared.GmsCoreLists.PERMISSIONS
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.BytecodePatch
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.Compatibility
@@ -110,6 +111,41 @@ private fun BytecodePatchContext.preferPlayServicesCredentials(): Int {
 private fun isFrameworkAvailability(method: com.android.tools.smali.dexlib2.iface.Method) =
     method.name == "isAvailableOnDevice" && method.returnType == "Z" && method.parameterTypes.isEmpty()
 
+private const val PLAY_SERVICES_CREDENTIALS = "Landroidx/credentials/playservices/CredentialProviderPlayServicesImpl;"
+
+/**
+ * androidx.credentials' Play services provider uses the newer identitycredentials API, which MicroG-RE
+ * doesn't serve, when Play services is at least 25.24 (PRE_U_MIN_GMS_APK_VERSION). The availability
+ * check above says yes to every version, so make the provider's own check say no from that version on;
+ * it then signs in through the older Identity API, which MicroG-RE does serve.
+ */
+private fun BytecodePatchContext.keepOlderCredentialsApi(): Int {
+    val classDef = mutableClassDefByOrNull(PLAY_SERVICES_CREDENTIALS) ?: return 0
+    var changed = 0
+    classDef.methods.filter { method ->
+        method.name == "isAvailableOnDevice" && method.returnType == "Z" &&
+                method.parameterTypes.map { it.toString() } == listOf("I")
+    }.forEach { method ->
+        method.requireLocalRegisters(1)
+        method.addInstructions(
+            0,
+            """
+                const v0, $NEWEST_SERVED_VERSION
+                if-lt p1, v0, :served
+                const/4 v0, 0x0
+                return v0
+                :served
+                nop
+            """,
+        )
+        changed++
+    }
+    return changed
+}
+
+/** PRE_U_MIN_GMS_APK_VERSION of androidx.credentials-play-services-auth. */
+private const val NEWEST_SERVED_VERSION = 252400000
+
 /**
  * A "GmsCore support" patch for an app that signs in with Google through Play services.
  * MicroG-RE answers Google with [packageName] and [signature] (SHA-1 of the maker's certificate),
@@ -174,6 +210,7 @@ internal fun microGSupportPatch(
             log.info("Moved ${replaceStrings(::gmsCoreString)} Play services strings to MicroG-RE")
             log.info("Changed ${allowMicroG()} Play services availability checks")
             log.info("Turned off ${preferPlayServicesCredentials()} Android 14+ credential providers")
+            log.info("Kept ${keepOlderCredentialsApi()} Play services credential providers on the older API")
         }
     }
 }
