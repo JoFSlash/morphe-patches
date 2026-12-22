@@ -1,0 +1,64 @@
+{
+  "name": "LINE",
+  "patches": "patches/src/main/kotlin/app/jofslash/patches/line",
+  "docs": "docs/line/README.md",
+  "readme": {
+    "style": "generated",
+    "order": [
+      "Privacy"
+    ],
+    "intro": {
+      "Privacy": "Trackers and permissions. They change nothing you see."
+    }
+  },
+  "store": "https://play.google.com/store/apps/details?id=jp.naver.line.android",
+  "package": "jp.naver.line.android",
+  "summary": "Turn off crash reports and remove the advertising ID.",
+  "owners": [
+    "LY Corporation"
+  ],
+  "apk": {
+    "release": "line",
+    "version": "first",
+    "asset": "*.apks",
+    "file": "line.apks"
+  },
+  "android": {
+    "note": "LINE 15.15.1 needs Android 10 (minSdk 29). The tested file has 32-bit ARM code, which the Android 11 emulator can still translate and newer ones can't.",
+    "pull_request": [
+      {
+        "api": "30",
+        "android": "11",
+        "channel": "stable"
+      }
+    ],
+    "full": [
+      {
+        "api": "30",
+        "android": "11",
+        "channel": "stable"
+      }
+    ]
+  },
+  "checks": {
+    "grant": [
+      "android.permission.POST_NOTIFICATIONS"
+    ]
+  },
+  "check": [
+    "python3 .github/scripts/check_app.py line \"$APK\" --cli \"$CLI\" --install --expect-screen --compare-original --adb adb"
+  ],
+  "versions": {
+    "pattern": "\\d+(\\.\\d+)+",
+    "example": "15.15.1",
+    "source": "hand",
+    "play_country": "US",
+    "file": "apks",
+    "cert_sha256": "e682fe0bcd60907dfed515e0b8a4de03aa1c281d111a07833986602b6098afd2",
+    "signer": "LY Corporation",
+    "emulator_api": 30,
+    "check_flags": "--expect-screen",
+    "shows": "shows its own screen",
+    "phone_test": "try signing in, a chat and a call on a phone: the emulator test only starts the app."
+  }
+}

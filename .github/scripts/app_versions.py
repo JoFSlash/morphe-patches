@@ -26,6 +26,7 @@ Optional:
                       (SIGNATURE).
   more_signatures     more certificate SHA-1s the app may be signed with (a rotated key).
   cert_sha256         for "hand": the SHA-256 of the certificate base.apk is signed with.
+  more_cert_sha256    for "hand": SHA-256s of more certificates base.apk is signed with (a rotated key).
   signer              who signs the app, for messages (the app's name).
   bundle_cpus         for APKMirror bundles: CPU types to prefer, in order (regular expressions
                       over the bundle's row); any bundle is taken when none matches.
