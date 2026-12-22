@@ -27,7 +27,7 @@ See [Updating](../../README.md#updating) for new versions.
 ## Patches
 
 <!-- PATCHES_START -->
-Version 1.16.0, 1 patches. Supported Files by Google versions: 1.13615.1043354034.0-release.
+Version 1.17.0, 1 patches. Supported Files by Google versions: 1.13615.1043354034.0-release.
 
 <details>
 <summary><b>Privacy</b> (1)</summary>

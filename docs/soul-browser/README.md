@@ -27,7 +27,7 @@ See [Updating](../../README.md#updating) for new versions.
 ## Patches
 
 <!-- PATCHES_START -->
-Version 1.16.0, 2 patches. Supported Soul Browser versions: 1.4.86.
+Version 1.17.0, 2 patches. Supported Soul Browser versions: 1.4.86.
 
 <details>
 <summary><b>Ads</b> (1)</summary>

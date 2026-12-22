@@ -27,7 +27,7 @@ See [Updating](../../README.md#updating) for new versions.
 ## Patches
 
 <!-- PATCHES_START -->
-Version 1.16.0, 1 patches. Supported Obsidian versions: 1.15.1.
+Version 1.17.0, 1 patches. Supported Obsidian versions: 1.15.1.
 
 <details>
 <summary><b>Interface</b> (1)</summary>

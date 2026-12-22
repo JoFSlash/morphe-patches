@@ -27,7 +27,7 @@ See [Updating](../../README.md#updating) for new versions.
 ## Patches
 
 <!-- PATCHES_START -->
-Version 1.16.0, 4 patches. Supported stats.fm versions: 2.18.0.
+Version 1.17.0, 4 patches. Supported stats.fm versions: 2.18.0.
 
 <details>
 <summary><b>Ads</b> (1)</summary>

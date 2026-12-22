@@ -1,3 +1,9 @@
+## [1.17.0](https://github.com/JoFSlash/morphe-patches/compare/v1.16.0...v1.17.0) (2026-12-22)
+
+### New features
+
+* **Photoroom:** Fix the home screen and sign in with Google ([#166](https://github.com/JoFSlash/morphe-patches/issues/166)) ([a12578d](https://github.com/JoFSlash/morphe-patches/commit/a12578d17a81f23a64f8a3e23847a98b701d27d7))
+
 ## [1.16.0](https://github.com/JoFSlash/morphe-patches/compare/v1.15.0...v1.16.0) (2026-12-22)
 
 ### New features

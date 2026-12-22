@@ -30,7 +30,7 @@ See [Updating](../../README.md#updating) for new versions.
 ## Patches
 
 <!-- PATCHES_START -->
-Version 1.16.0, 3 patches. Supported Photoroom versions: 2026.51.02.
+Version 1.17.0, 5 patches. Supported Photoroom versions: 2026.51.02.
 
 <details>
 <summary><b>Interface</b> (1)</summary>
@@ -52,6 +52,16 @@ Trackers and permissions. They change nothing you see.
 | --- | --- | --- |
 | Block tracking | on | Turns off Google Analytics for Firebase, Crashlytics' crash reports and Adjust. |
 | Remove unneeded permissions | on | Removes the permissions that only serve ads: the advertising ID and Android's ad services. |
+
+</details>
+
+<details>
+<summary><b>App</b> (2)</summary>
+
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Fix Google services | on | Makes the home screen and signing in work in the patched app. Photoroom's Firebase key only accepts the official app's signature, so a patched app shows "An error occurred". |
+| GmsCore support | on | Makes signing in with Google and push notifications work through MicroG-RE instead of Google Play services. A patched app can't sign in with Google through Play services, because it is no longer signed by its maker. Needs MicroG-RE installed, with your Google account added to it; without it, every other way to sign in still works. |
 
 </details>
 <!-- PATCHES_END -->
