@@ -1,214 +1,66 @@
 [
  {
-  "app": "steam-chat",
-  "api": "26"
- },
- {
-  "app": "steam-chat",
-  "api": "36"
- },
- {
-  "app": "busuu",
-  "api": "30"
- },
- {
-  "app": "vsco",
+  "app": "accuweather",
   "api": "34"
  },
  {
-  "app": "vsco",
+  "app": "accuweather",
   "api": "36"
  },
  {
-  "app": "1dm",
+  "app": "9gag",
   "api": "34"
  },
  {
-  "app": "1dm",
+  "app": "9gag",
   "api": "36"
  },
  {
-  "app": "truecaller",
+  "app": "beelinguapp",
   "api": "34"
  },
  {
-  "app": "truecaller",
+  "app": "beelinguapp",
   "api": "36"
  },
  {
-  "app": "mega",
-  "api": "36"
- },
- {
-  "app": "tradingview",
+  "app": "sofascore",
   "api": "34"
  },
  {
-  "app": "tradingview",
+  "app": "sofascore",
   "api": "36"
  },
  {
-  "app": "viber",
+  "app": "weather-channel",
   "api": "34"
  },
  {
-  "app": "viber",
+  "app": "weather-channel",
   "api": "36"
  },
  {
-  "app": "deepl",
-  "api": "30"
- },
- {
-  "app": "obsidian",
+  "app": "stats-fm",
   "api": "34"
  },
  {
-  "app": "obsidian",
+  "app": "stats-fm",
   "api": "36"
  },
  {
-  "app": "via",
+  "app": "lingq",
   "api": "34"
  },
  {
-  "app": "via",
+  "app": "lingq",
   "api": "36"
  },
  {
-  "app": "audible",
+  "app": "photoroom",
   "api": "34"
  },
  {
-  "app": "audible",
-  "api": "36"
- },
- {
-  "app": "bandcamp",
-  "api": "34"
- },
- {
-  "app": "bandcamp",
-  "api": "36"
- },
- {
-  "app": "stremio",
-  "api": "34"
- },
- {
-  "app": "stremio",
-  "api": "36"
- },
- {
-  "app": "files-by-google",
-  "api": "34"
- },
- {
-  "app": "files-by-google",
-  "api": "36"
- },
- {
-  "app": "tapo",
-  "api": "34"
- },
- {
-  "app": "tapo",
-  "api": "36"
- },
- {
-  "app": "yahoo-mail",
-  "api": "34"
- },
- {
-  "app": "yahoo-mail",
-  "api": "36"
- },
- {
-  "app": "pikpak",
-  "api": "34"
- },
- {
-  "app": "pikpak",
-  "api": "36"
- },
- {
-  "app": "mcpedl",
-  "api": "34"
- },
- {
-  "app": "mcpedl",
-  "api": "36"
- },
- {
-  "app": "getcontact",
-  "api": "34"
- },
- {
-  "app": "getcontact",
-  "api": "36"
- },
- {
-  "app": "soul-browser",
-  "api": "34"
- },
- {
-  "app": "soul-browser",
-  "api": "36"
- },
- {
-  "app": "hellotalk",
-  "api": "34"
- },
- {
-  "app": "hellotalk",
-  "api": "36"
- },
- {
-  "app": "mimo",
-  "api": "34"
- },
- {
-  "app": "mimo",
-  "api": "36"
- },
- {
-  "app": "babbel",
-  "api": "34"
- },
- {
-  "app": "babbel",
-  "api": "36"
- },
- {
-  "app": "udemy",
-  "api": "34"
- },
- {
-  "app": "udemy",
-  "api": "36"
- },
- {
-  "app": "tdm",
-  "api": "34"
- },
- {
-  "app": "tdm",
-  "api": "36"
- },
- {
-  "app": "simkl",
-  "api": "34"
- },
- {
-  "app": "simkl",
-  "api": "36"
- },
- {
-  "app": "indeed",
-  "api": "34"
- },
- {
-  "app": "indeed",
+  "app": "photoroom",
   "api": "36"
  },
  {
@@ -224,83 +76,19 @@
   "api": "30"
  },
  {
-  "app": "accuweather",
+  "app": "truecaller",
   "api": "34"
  },
  {
-  "app": "accuweather",
+  "app": "truecaller",
   "api": "36"
  },
  {
-  "app": "9gag",
+  "app": "mega",
+  "api": "36"
+ },
+ {
+  "app": "simkl",
   "api": "34"
- },
- {
-  "app": "9gag",
-  "api": "36"
- },
- {
-  "app": "beelinguapp",
-  "api": "34"
- },
- {
-  "app": "beelinguapp",
-  "api": "36"
- },
- {
-  "app": "sofascore",
-  "api": "34"
- },
- {
-  "app": "sofascore",
-  "api": "36"
- },
- {
-  "app": "weather-channel",
-  "api": "34"
- },
- {
-  "app": "weather-channel",
-  "api": "36"
- },
- {
-  "app": "stats-fm",
-  "api": "34"
- },
- {
-  "app": "stats-fm",
-  "api": "36"
- },
- {
-  "app": "shazam",
-  "api": "34"
- },
- {
-  "app": "shazam",
-  "api": "36"
- },
- {
-  "app": "raiplay",
-  "api": "34"
- },
- {
-  "app": "raiplay",
-  "api": "36"
- },
- {
-  "app": "lingq",
-  "api": "34"
- },
- {
-  "app": "lingq",
-  "api": "36"
- },
- {
-  "app": "photoroom",
-  "api": "34"
- },
- {
-  "app": "photoroom",
-  "api": "36"
  }
 ]
