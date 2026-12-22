@@ -11,8 +11,8 @@ Works with VSCO <!-- VERSIONS_START -->508<!-- VERSIONS_END --> on Android 6 or 
 ## Before you install
 
 The patched app is signed with a different key, so uninstall the official VSCO first. That deletes the data it only
-keeps on the phone. Things that check the app's signature, such as signing in with Google, may not work in the patched
-app.
+keeps on the phone. Things that check the app's signature, such as signing in with Google or showing Google's maps, may not
+work in the patched app.
 
 ## Install
 
