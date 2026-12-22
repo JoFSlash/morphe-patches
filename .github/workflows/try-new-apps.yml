@@ -43,6 +43,7 @@ jobs:
         include: ${{ fromJSON(needs.build.outputs.matrix) }}
     env:
       APP: ${{ matrix.app }}
+      DIAG: ${{ matrix.diag }}
       RESIGN_ONLY: ${{ matrix.resign }}
     steps:
       - uses: actions/checkout@v7

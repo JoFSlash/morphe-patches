@@ -10,6 +10,18 @@ show() {
   python3 -c "import sys;from PIL import Image;Image.open(sys.argv[1]).convert('RGB').save(sys.argv[2],quality=45)" "$TMPDIR/s.png" "$TMPDIR/s.jpg" && echo "SHOT $1 $(base64 -w0 "$TMPDIR/s.jpg")"
 }
 errors() { adb logcat -d -v brief | grep -E "FATAL|AndroidRuntime|VerifyError|$pkg|Process|System.exit|signature|tamper|F/DEBUG|ANR in" | grep -vE "chatty|dex2oat|ProcessStats|AppLinks|WindowManager|InputManager|CoreBackPreview|Monkey" | tail -${1:-25} | cut -c1-260 | sed 's/^/LOG /'; }
+if [ -n "$DIAG" ]; then
+  # Re-signing alone, then each patch alone, to find the one that breaks the app.
+  mapfile -t names < <(grep -rhoE '^ +name = "[^"]+"' "$(jq -r .patches ".github/apps/$app.json")" --include=*Patch.kt | cut -d'"' -f2)
+  for only in "-" "${names[@]}"; do
+    args=(); for n in "${names[@]}"; do [ "$n" = "$only" ] || args+=(--exclude "$n"); done
+    python3 .github/scripts/check_app.py "$app" "$APK" --cli "$CLI" --install --expect-screen "${args[@]}" > "$TMPDIR/d.txt" 2>&1
+    echo "DIAG [$only] exit $?"
+    adb logcat -d -v brief | grep -E "AndroidRuntime|F/DEBUG|linker" | grep -vE "Calling main|START|boot image|lock prof|VM exiting" | head -45 | cut -c1-240 | sed 's/^/LOG /'
+    show "diag-$only"
+  done
+  exit 0
+fi
 if [ -n "$RESIGN_ONLY" ]; then
   # No patches, only the new signature: tells the app's own check of it from a broken patch.
   args=(); while read -r n; do args+=(--exclude "$n"); done < <(grep -rhoE '^ +name = "[^"]+"' "$(jq -r .patches ".github/apps/$app.json")" --include=*Patch.kt | cut -d'"' -f2)
