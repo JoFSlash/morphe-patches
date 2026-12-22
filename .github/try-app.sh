@@ -31,4 +31,7 @@ fi
 python3 .github/scripts/emulator_run.py "$app"; code=$?
 show end; sleep 15; show later
 echo "PID $(adb shell pidof "$pkg")"; errors
+[ -n "$(adb shell pidof "$pkg")" ] || { echo "STRICT not running any more"; code=1; }
+adb shell cat /sdcard/w.xml | grep -q "keeps stopping" && { echo "STRICT keeps stopping"; code=1; }
+echo "RESULT $app $code"
 exit $code

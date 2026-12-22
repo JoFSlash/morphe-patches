@@ -39,6 +39,7 @@ jobs:
     timeout-minutes: 45
     strategy:
       fail-fast: false
+      max-parallel: 14
       matrix:
         include: ${{ fromJSON(needs.build.outputs.matrix) }}
     env:
@@ -59,7 +60,12 @@ jobs:
           version=$(grep -oE 'AppTarget\(version = "[^"]+"' "$(jq -r .patches "$file")/shared/Constants.kt" | head -1 | sed -E 's/.*"([^"]+)"/\1/')
           tools="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
           apk="$RUNNER_TEMP/$(jq -r .apk.file "$file")"
-          python3 .github/scripts/fetch_apk.py "$APP" "$version" "$apk" --apksigner "$tools/apksigner" --aapt2 "$tools/aapt2"
+          for try in 1 2 3 4; do
+            code=0; python3 .github/scripts/fetch_apk.py "$APP" "$version" "$apk" --apksigner "$tools/apksigner" --aapt2 "$tools/aapt2" || code=$?
+            [ $code = 4 ] || break
+            sleep $((try * 90))
+          done
+          [ $code = 0 ] || exit $code
           gh release download "$(cat .github/morphe-cli-version)" -R MorpheApp/morphe-cli -p 'morphe-desktop-*-all.jar' -O "$RUNNER_TEMP/morphe-cli.jar"
           echo "APK=$apk" >> "$GITHUB_ENV"
           echo "CLI=$RUNNER_TEMP/morphe-cli.jar" >> "$GITHUB_ENV"
