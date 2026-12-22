@@ -55,7 +55,8 @@
   "checks": {
     "grant": [
       "android.permission.POST_NOTIFICATIONS"
-    ]
+    ],
+    "screen": "What language do you speak"
   },
   "check": [
     "python3 .github/scripts/check_app.py beelinguapp \"$APK\" --cli \"$CLI\" --install --expect-screen --compare-original --adb adb"

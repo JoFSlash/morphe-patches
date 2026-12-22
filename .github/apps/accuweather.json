@@ -57,7 +57,8 @@
   "checks": {
     "grant": [
       "android.permission.POST_NOTIFICATIONS"
-    ]
+    ],
+    "screen": "The Most Trusted Weather App"
   },
   "check": [
     "python3 .github/scripts/check_app.py accuweather \"$APK\" --cli \"$CLI\" --install --expect-screen --compare-original --adb adb"
