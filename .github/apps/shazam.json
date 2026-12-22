@@ -1,0 +1,76 @@
+{
+  "name": "Shazam",
+  "patches": "patches/src/main/kotlin/app/jofslash/patches/shazam",
+  "docs": "docs/shazam/README.md",
+  "readme": {
+    "style": "generated",
+    "order": [
+      "Interface",
+      "Privacy"
+    ],
+    "intro": {
+      "Interface": "What pops up in the app.",
+      "Privacy": "Trackers. They change nothing you see."
+    }
+  },
+  "store": "https://play.google.com/store/apps/details?id=com.shazam.android",
+  "package": "com.shazam.android",
+  "summary": "Stop the rating prompts and turn off trackers.",
+  "owners": [
+    "Apple"
+  ],
+  "apk": {
+    "release": "shazam",
+    "version": "first",
+    "asset": "*.apks",
+    "file": "shazam.apks"
+  },
+  "android": {
+    "note": "Shazam 17.3.0-261203 needs Android 11 (minSdk 30). The tested file has ARM code, which the emulator translates.",
+    "pull_request": [
+      {
+        "api": "34",
+        "android": "14",
+        "channel": "stable"
+      },
+      {
+        "api": "36",
+        "android": "16",
+        "channel": "stable"
+      }
+    ],
+    "full": [
+      {
+        "api": "34",
+        "android": "14",
+        "channel": "stable"
+      },
+      {
+        "api": "36",
+        "android": "16",
+        "channel": "stable"
+      }
+    ]
+  },
+  "checks": {
+    "grant": [
+      "android.permission.POST_NOTIFICATIONS"
+    ]
+  },
+  "check": [
+    "python3 .github/scripts/check_app.py shazam \"$APK\" --cli \"$CLI\" --install --expect-screen --compare-original --adb adb"
+  ],
+  "versions": {
+    "pattern": "\\d+(\\.\\d+)+-\\d+",
+    "example": "17.3.0-261203",
+    "source": "hand",
+    "play_country": "US",
+    "file": "apks",
+    "cert_sha256": "bffeb14903fbc92fffe6404a3654098a3f85c81a3513afd5dceac121cd678d1c",
+    "signer": "Apple",
+    "emulator_api": 34,
+    "check_flags": "--expect-screen",
+    "shows": "shows its own screen",
+    "phone_test": "try recognizing a song on a phone: the emulator test only starts the app."
+  }
+}

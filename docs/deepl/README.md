@@ -11,8 +11,8 @@ Works with DeepL <!-- VERSIONS_START -->26.50<!-- VERSIONS_END --> on Android 8 
 ## Before you install
 
 The patched app is signed with a different key, so uninstall the official DeepL first. That deletes the data it only
-keeps on the phone. Things that check the app's signature, such as signing in with Google or showing Google's maps, may not
-work in the patched app.
+keeps on the phone. Things that check the app's signature, such as signing in with Google or showing Google's maps, may
+not work in the patched app.
 
 ## Install
 

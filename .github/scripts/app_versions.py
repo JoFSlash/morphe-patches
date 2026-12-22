@@ -92,7 +92,7 @@ class App:
             return (0,)
         if "code" in self.pattern.groupindex:
             return (int(match.group("code")),)
-        return tuple(int(part) for part in version.split("."))
+        return tuple(int(part) for part in re.findall(r"\d+", version))
 
     def listed(self):
         return re.findall(r'AppTarget\(version = "([^"]+)"', self.constants.read_text(encoding="utf8"))

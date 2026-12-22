@@ -32,12 +32,22 @@
         "api": "34",
         "android": "14",
         "channel": "stable"
+      },
+      {
+        "api": "36",
+        "android": "16",
+        "channel": "stable"
       }
     ],
     "full": [
       {
         "api": "34",
         "android": "14",
+        "channel": "stable"
+      },
+      {
+        "api": "36",
+        "android": "16",
         "channel": "stable"
       }
     ]
@@ -46,7 +56,7 @@
     "grant": [
       "android.permission.POST_NOTIFICATIONS"
     ],
-    "screen": "Accept &amp;amp; Continue"
+    "screen": "By using Getcontact"
   },
   "check": [
     "python3 .github/scripts/check_app.py getcontact \"$APK\" --cli \"$CLI\" --install --expect-screen --compare-original --adb adb"
