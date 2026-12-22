@@ -18,7 +18,6 @@ import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
-import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
@@ -29,9 +28,15 @@ import java.util.logging.Logger
 private const val VENDOR = "app.revanced"
 private const val GMS_CORE_PACKAGE = "$VENDOR.android.gms"
 
-/** A string only GooglePlayServicesUtilLight.isGooglePlayServicesAvailable(Context, int) has. */
-private const val AVAILABILITY_STRING = "The Google Play services resources were not found. " +
-        "Check your project configuration to ensure that the resources are included."
+/**
+ * Strings only GooglePlayServicesUtilLight.isGooglePlayServicesAvailable(Context, int) has. Some apps
+ * strip the first log message, so the second one is a fallback.
+ */
+private val AVAILABILITY_STRINGS = setOf(
+    "The Google Play services resources were not found. " +
+            "Check your project configuration to ensure that the resources are included.",
+    " requires Google Play services, but they're missing when getting application info.",
+)
 
 /** Maps a Google Play services string to its MicroG-RE counterpart, or null to keep it. */
 private fun gmsCoreString(value: String): String? {
@@ -49,8 +54,8 @@ private fun gmsCoreString(value: String): String? {
 }
 
 /**
- * Makes isGooglePlayServicesAvailable say yes. It checks that Play services is signed by Google,
- * and MicroG-RE has its own signature. Some apps strip the method; then there is nothing to do.
+ * Makes isGooglePlayServicesAvailable say yes (0, SUCCESS). It checks that Play services is signed by Google,
+ * and MicroG-RE has its own signature. Some apps strip it; then there is nothing to do.
  */
 private fun BytecodePatchContext.allowMicroG(): Int {
     val owners = mutableListOf<ClassDef>()
@@ -68,12 +73,42 @@ private fun BytecodePatchContext.allowMicroG(): Int {
 }
 
 private fun isAvailabilityCheck(method: com.android.tools.smali.dexlib2.iface.Method): Boolean {
-    if (!AccessFlags.STATIC.isSet(method.accessFlags) || method.returnType != "I") return false
-    if (method.parameterTypes.map { it.toString() } != listOf("Landroid/content/Context;", "I")) return false
+    // R8 may inline the static GooglePlayServicesUtilLight method into
+    // GoogleApiAvailabilityLight.isGooglePlayServicesAvailable(Context, int), whose order is (int, Context).
+    if (method.returnType != "I") return false
+    if (method.parameterTypes.map { it.toString() }.sorted() != listOf("I", "Landroid/content/Context;")) return false
     return method.implementation?.instructions?.any { insn ->
-        ((insn as? ReferenceInstruction)?.reference as? StringReference)?.string == AVAILABILITY_STRING
+        ((insn as? ReferenceInstruction)?.reference as? StringReference)?.string in AVAILABILITY_STRINGS
     } == true
 }
+
+/**
+ * Turns off androidx.credentials' Android 14+ provider (CredentialProviderFrameworkImpl), which asks
+ * the system, and so Google Play services directly, for "Sign in with Google". androidx then falls
+ * back to its Play services provider, which the strings above point at MicroG-RE.
+ */
+private fun BytecodePatchContext.preferPlayServicesCredentials(): Int {
+    val owners = mutableListOf<ClassDef>()
+    classDefForEach { classDef ->
+        if (classDef.methods.any(::isFrameworkAvailability) && classDef.methods.any { method ->
+                method.implementation?.instructions?.any { insn ->
+                    ((insn as? ReferenceInstruction)?.reference as? StringReference)?.string == "credential"
+                } == true
+            }
+        ) owners += classDef
+    }
+    var changed = 0
+    owners.forEach { classDef ->
+        mutableClassDefBy(classDef).methods.filter(::isFrameworkAvailability).forEach {
+            it.returnBoolean(false)
+            changed++
+        }
+    }
+    return changed
+}
+
+private fun isFrameworkAvailability(method: com.android.tools.smali.dexlib2.iface.Method) =
+    method.name == "isAvailableOnDevice" && method.returnType == "Z" && method.parameterTypes.isEmpty()
 
 /**
  * A "GmsCore support" patch for an app that signs in with Google through Play services.
@@ -138,6 +173,7 @@ internal fun microGSupportPatch(
             val log = Logger.getLogger("GmsCoreSupport")
             log.info("Moved ${replaceStrings(::gmsCoreString)} Play services strings to MicroG-RE")
             log.info("Changed ${allowMicroG()} Play services availability checks")
+            log.info("Turned off ${preferPlayServicesCredentials()} Android 14+ credential providers")
         }
     }
 }

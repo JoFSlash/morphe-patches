@@ -10,9 +10,12 @@ Works with TradingView <!-- VERSIONS_START -->1.20.88.2.1002635<!-- VERSIONS_END
 
 ## Before you install
 
-The patched app is signed with a different key, so uninstall the official TradingView first. That deletes the data it only
-keeps on the phone. Things that check the app's signature, such as signing in with Google or showing Google's maps, may
-not work in the patched app.
+- **Signing in with Google needs MicroG-RE.** Google only signs in the app signed by its maker, so the patched
+  app signs in through [MicroG-RE](https://github.com/MorpheApp/MicroG-RE/releases) instead of Google Play
+  services (keep **GmsCore support** on). Install it and add your Google account to it (MicroG-RE settings >
+  Accounts). The other ways to sign in work without it.
+- **The patched app replaces the official one.** It is signed with a different key, so uninstall the official
+  TradingView first. That deletes the data it only keeps on the phone.
 
 ## Install
 
