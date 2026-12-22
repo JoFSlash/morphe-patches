@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # Runs the app's own check, then prints the visible texts, the errors and a small screenshot.
-export TMPDIR=$RUNNER_TEMP; app=$1; pkg=$(jq -r .package ".github/apps/$app.json")
+pip install -q pillow > /dev/null 2>&1; export TMPDIR=$RUNNER_TEMP; app=$1; pkg=$(jq -r .package ".github/apps/$app.json")
 echo "ABIS $(adb shell getprop ro.product.cpu.abilist)"
 show() {
   adb shell uiautomator dump /sdcard/w.xml > /dev/null 2>&1
   echo "TEXTS $1 $(adb shell cat /sdcard/w.xml | grep -oE '(text|content-desc)="[^"]+"' | cut -d'"' -f2 | head -40 | paste -sd'|' | cut -c1-900)"
   echo "FOCUS $1 $(adb shell dumpsys window | grep -m1 mCurrentFocus)"
   adb exec-out screencap -p > "$TMPDIR/s.png"
-  convert "$TMPDIR/s.png" -resize 300x -quality 45 "$TMPDIR/s.jpg" && echo "SHOT $1 $(base64 -w0 "$TMPDIR/s.jpg")"
+  python3 -c "import sys;from PIL import Image;Image.open(sys.argv[1]).convert('RGB').save(sys.argv[2],quality=45)" "$TMPDIR/s.png" "$TMPDIR/s.jpg" && echo "SHOT $1 $(base64 -w0 "$TMPDIR/s.jpg")"
 }
-errors() { adb logcat -d -v brief | grep -E "FATAL|AndroidRuntime|VerifyError|$pkg|Process|System.exit|signature|tamper" | grep -vE "chatty|dex2oat" | tail -${1:-25} | cut -c1-260 | sed 's/^/LOG /'; }
+errors() { adb logcat -d -v brief | grep -E "FATAL|AndroidRuntime|VerifyError|$pkg|Process|System.exit|signature|tamper|F/DEBUG|ANR in" | grep -vE "chatty|dex2oat|ProcessStats|AppLinks|WindowManager|InputManager|CoreBackPreview|Monkey" | tail -${1:-25} | cut -c1-260 | sed 's/^/LOG /'; }
 if [ -n "$RESIGN_ONLY" ]; then
   # No patches, only the new signature: tells the app's own check of it from a broken patch.
   args=(); while read -r n; do args+=(--exclude "$n"); done < <(grep -rhoE '^ +name = "[^"]+"' "$(jq -r .patches ".github/apps/$app.json")" --include=*Patch.kt | cut -d'"' -f2)
