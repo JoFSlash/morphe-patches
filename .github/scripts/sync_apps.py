@@ -4,8 +4,8 @@ Writes everything that lists the apps from their settings in .github/apps/*.json
 only adds files and two pull requests that add apps don't both edit the same lines:
 
 - each app's docs/<app>/README.md, through generate_readme.py (patch table, versions);
-- the app table in README.md, between <!-- APPS_START --> and <!-- APPS_END -->, with each app's icon
-  from docs/<app>/icon.png;
+- the apps in README.md, between <!-- APPS_START --> and <!-- APPS_END -->: a grid of their icons
+  (docs/<app>/icon.png) and names, each linking to the app's patches page;
 - the license line in README.md that names every app's owner ("owners"), between <!-- OWNERS_START -->
   and <!-- OWNERS_END -->;
 - the app dropdowns in .github/ISSUE_TEMPLATE/*.yml, between "# APPS_START" and "# APPS_END".
@@ -55,23 +55,27 @@ def label(app):
     return f"{app['name']} {note}".strip()
 
 
-def icon(app):
-    """The app's icon in front of its name, from docs/<app>/icon.png next to its page, if it has one.
-    It links to the app's patches page."""
+GRID_COLUMNS = 6
+
+
+def grid_cell(app):
+    """The app's icon (docs/<app>/icon.png next to its page) with its name under it, both linking to
+    the app's patches page. An app without an icon shows just its name."""
     path = Path(app["docs"]).parent / "icon.png"
-    if not (ROOT / path).exists():
-        return ""
-    return (f'<a href="{app["docs"]}"><img src="{path.as_posix()}" width="32" height="32" '
-            f'alt="{app["name"]} patches" align="center"></a> ')
+    picture = (f'<img src="{path.as_posix()}" width="64" height="64" alt=""><br>'
+               if (ROOT / path).exists() else "")
+    return f'<td align="center" width="120"><a href="{app["docs"]}">{picture}{app["name"]}</a></td>'
 
 
 def readme_table(all_apps):
+    """The apps as a grid of icons, a few to a row."""
     path = ROOT / "README.md"
-    rows = ["| App | What the patches do | Details |", "| --- | --- | --- |"]
-    for app in all_apps:
-        note = f" {app['store_note']}" if app.get("store_note") else ""
-        rows.append(f"| {icon(app)}[{app['name']}]({app['store']}){note} | {app['summary']} | "
-                    f"[{app['name']} patches]({app['docs']}) |")
+    rows = ["<table>"]
+    for start in range(0, len(all_apps), GRID_COLUMNS):
+        rows.append("<tr>")
+        rows += ["  " + grid_cell(app) for app in all_apps[start:start + GRID_COLUMNS]]
+        rows.append("</tr>")
+    rows.append("</table>")
     text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
     write(path, replace_between(text, "<!-- APPS_START -->", "<!-- APPS_END -->", "\n".join(rows) + "\n", path))
 
