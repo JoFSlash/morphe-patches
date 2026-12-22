@@ -47,7 +47,8 @@
   "checks": {
     "grant": [
       "android.permission.POST_NOTIFICATIONS"
-    ]
+    ],
+    "screen": "Continue with Google|Create a free account"
   },
   "check": [
     "python3 .github/scripts/check_app.py vsco \"$APK\" --cli \"$CLI\" --install --expect-screen --compare-original --adb adb"
