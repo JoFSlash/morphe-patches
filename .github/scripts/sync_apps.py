@@ -4,7 +4,8 @@ Writes everything that lists the apps from their settings in .github/apps/*.json
 only adds files and two pull requests that add apps don't both edit the same lines:
 
 - each app's docs/<app>/README.md, through generate_readme.py (patch table, versions);
-- the app table in README.md, between <!-- APPS_START --> and <!-- APPS_END -->;
+- the app table in README.md, between <!-- APPS_START --> and <!-- APPS_END -->, with each app's icon
+  from docs/<app>/icon.png;
 - the license line in README.md that names every app's owner ("owners"), between <!-- OWNERS_START -->
   and <!-- OWNERS_END -->;
 - the app dropdowns in .github/ISSUE_TEMPLATE/*.yml, between "# APPS_START" and "# APPS_END".
@@ -54,12 +55,20 @@ def label(app):
     return f"{app['name']} {note}".strip()
 
 
+def icon(app):
+    """The app's icon in front of its name, from docs/<app>/icon.png next to its page, if it has one."""
+    path = Path(app["docs"]).parent / "icon.png"
+    if not (ROOT / path).exists():
+        return ""
+    return f'<img src="{path.as_posix()}" width="32" height="32" alt="" align="center"> '
+
+
 def readme_table(all_apps):
     path = ROOT / "README.md"
     rows = ["| App | What the patches do | Details |", "| --- | --- | --- |"]
     for app in all_apps:
         note = f" {app['store_note']}" if app.get("store_note") else ""
-        rows.append(f"| [{app['name']}]({app['store']}){note} | {app['summary']} | "
+        rows.append(f"| {icon(app)}[{app['name']}]({app['store']}){note} | {app['summary']} | "
                     f"[{app['name']} patches]({app['docs']}) |")
     text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
     write(path, replace_between(text, "<!-- APPS_START -->", "<!-- APPS_END -->", "\n".join(rows) + "\n", path))
