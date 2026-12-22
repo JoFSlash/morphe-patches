@@ -7,8 +7,8 @@ import app.morphe.patcher.patch.bytecodePatch
 
 @Suppress("unused")
 val hideAdsPatch = bytecodePatch(
-    name = "Hide ads",
-    description = "Stops the banners, native and full-screen ads from loading. Ads you start yourself for a reward still work. Paid features stay as they are.",
+    name = "Hide Google ads",
+    description = "Stops Google's ads from loading. Ads from JioSaavn's own servers and other networks can still show. Ads you start yourself for a reward still work. Paid features stay as they are.",
     default = true
 ) {
     category("Ads")

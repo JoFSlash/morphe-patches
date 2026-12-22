@@ -17,7 +17,7 @@
   },
   "store": "https://play.google.com/store/apps/details?id=com.yahoo.mobile.client.android.mail",
   "package": "com.yahoo.mobile.client.android.mail",
-  "summary": "Hide the ads, stop the rating prompts, turn off trackers and remove the advertising ID.",
+  "summary": "Hide Google's ads, stop the rating prompts, turn off trackers and remove the advertising ID.",
   "owners": [
     "Yahoo"
   ],

@@ -46,7 +46,7 @@
     "grant": [
       "android.permission.POST_NOTIFICATIONS"
     ],
-    "screen": "Accept &amp;amp; Continue"
+    "screen": "By using Getcontact"
   },
   "check": [
     "python3 .github/scripts/check_app.py getcontact \"$APK\" --cli \"$CLI\" --install --expect-screen --compare-original --adb adb"
