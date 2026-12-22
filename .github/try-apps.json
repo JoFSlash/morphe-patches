@@ -1,0 +1,130 @@
+[
+ {
+  "app": "steam-chat",
+  "api": "30"
+ },
+ {
+  "app": "steam-chat",
+  "api": "34"
+ },
+ {
+  "app": "bandlab",
+  "api": "34"
+ },
+ {
+  "app": "busuu",
+  "api": "30"
+ },
+ {
+  "app": "terabox",
+  "api": "34"
+ },
+ {
+  "app": "dramabox",
+  "api": "34"
+ },
+ {
+  "app": "temp-mail",
+  "api": "34"
+ },
+ {
+  "app": "vsco",
+  "api": "34"
+ },
+ {
+  "app": "1dm",
+  "api": "34"
+ },
+ {
+  "app": "zedge",
+  "api": "34"
+ },
+ {
+  "app": "life360",
+  "api": "34"
+ },
+ {
+  "app": "flightradar24",
+  "api": "34"
+ },
+ {
+  "app": "truecaller",
+  "api": "34"
+ },
+ {
+  "app": "mx-player",
+  "api": "34"
+ },
+ {
+  "app": "mega",
+  "api": "34"
+ },
+ {
+  "app": "flud",
+  "api": "34"
+ },
+ {
+  "app": "tradingview",
+  "api": "34"
+ },
+ {
+  "app": "viber",
+  "api": "34"
+ },
+ {
+  "app": "opera",
+  "api": "34"
+ },
+ {
+  "app": "knowunity",
+  "api": "34"
+ },
+ {
+  "app": "deepl",
+  "api": "30"
+ },
+ {
+  "app": "adguard-mail",
+  "api": "30"
+ },
+ {
+  "app": "obsidian",
+  "api": "34"
+ },
+ {
+  "app": "via",
+  "api": "34"
+ },
+ {
+  "app": "audible",
+  "api": "34"
+ },
+ {
+  "app": "bandcamp",
+  "api": "34"
+ },
+ {
+  "app": "deezer",
+  "api": "30"
+ },
+ {
+  "app": "stremio",
+  "api": "34"
+ },
+ {
+  "app": "vk",
+  "api": "34"
+ },
+ {
+  "app": "files-by-google",
+  "api": "34"
+ },
+ {
+  "app": "tapo",
+  "api": "34"
+ },
+ {
+  "app": "beeper",
+  "api": "30"
+ }
+]
