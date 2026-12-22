@@ -45,7 +45,8 @@
   "checks": {
     "grant": [
       "android.permission.POST_NOTIFICATIONS"
-    ]
+    ],
+    "screen": "I already have an account"
   },
   "check": [
     "python3 .github/scripts/check_app.py mimo \"$APK\" --cli \"$CLI\" --install --expect-screen --compare-original --adb adb"

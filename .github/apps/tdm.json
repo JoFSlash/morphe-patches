@@ -45,7 +45,8 @@
   "checks": {
     "grant": [
       "android.permission.POST_NOTIFICATIONS"
-    ]
+    ],
+    "screen": "Choose Language"
   },
   "check": [
     "python3 .github/scripts/check_app.py tdm \"$APK\" --cli \"$CLI\" --install --expect-screen --compare-original --adb adb"

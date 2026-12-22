@@ -47,7 +47,8 @@
   "checks": {
     "grant": [
       "android.permission.POST_NOTIFICATIONS"
-    ]
+    ],
+    "screen": "Login or Sign up"
   },
   "check": [
     "python3 .github/scripts/check_app.py pikpak \"$APK\" --cli \"$CLI\" --install --expect-screen --compare-original --adb adb"

@@ -46,7 +46,7 @@
     "grant": [
       "android.permission.POST_NOTIFICATIONS"
     ],
-    "screen": "Choose a phone number|VK ID"
+    "screen": "Choose a phone number|Sign in to VK"
   },
   "check": [
     "python3 .github/scripts/check_app.py vk \"$APK\" --cli \"$CLI\" --install --expect-screen --compare-original --adb adb"

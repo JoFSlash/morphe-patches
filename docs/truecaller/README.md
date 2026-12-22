@@ -11,8 +11,8 @@ Works with Truecaller <!-- VERSIONS_START -->26.49.9<!-- VERSIONS_END --> on And
 ## Before you install
 
 The patched app is signed with a different key, so uninstall the official Truecaller first. That deletes the data it only
-keeps on the phone. Things that check the app's signature, such as signing in with Google, may not work in the patched
-app.
+keeps on the phone. Things that check the app's signature, such as signing in with Google or showing Google's maps, may not
+work in the patched app.
 
 ## Install
 

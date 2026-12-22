@@ -11,8 +11,8 @@ Works with Files by Google <!-- VERSIONS_START -->1.13615.1043354034.0-release<!
 ## Before you install
 
 The patched app is signed with a different key, so uninstall the official Files by Google first. That deletes the data it only
-keeps on the phone. Things that check the app's signature, such as signing in with Google, may not work in the patched
-app.
+keeps on the phone. Things that check the app's signature, such as signing in with Google or showing Google's maps, may not
+work in the patched app.
 
 ## Install
 
