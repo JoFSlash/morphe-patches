@@ -32,22 +32,12 @@
         "api": "34",
         "android": "14",
         "channel": "stable"
-      },
-      {
-        "api": "36",
-        "android": "16",
-        "channel": "stable"
       }
     ],
     "full": [
       {
         "api": "34",
         "android": "14",
-        "channel": "stable"
-      },
-      {
-        "api": "36",
-        "android": "16",
         "channel": "stable"
       }
     ]

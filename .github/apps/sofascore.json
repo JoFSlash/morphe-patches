@@ -55,7 +55,8 @@
   "checks": {
     "grant": [
       "android.permission.POST_NOTIFICATIONS"
-    ]
+    ],
+    "screen": "Welcome to Sofascore"
   },
   "check": [
     "python3 .github/scripts/check_app.py sofascore \"$APK\" --cli \"$CLI\" --install --expect-screen --compare-original --adb adb"

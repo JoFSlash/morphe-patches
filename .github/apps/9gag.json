@@ -55,7 +55,8 @@
   "checks": {
     "grant": [
       "android.permission.POST_NOTIFICATIONS"
-    ]
+    ],
+    "screen": "Your Privacy matters|Trending"
   },
   "check": [
     "python3 .github/scripts/check_app.py 9gag \"$APK\" --cli \"$CLI\" --install --expect-screen --compare-original --adb adb"
