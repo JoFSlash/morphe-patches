@@ -10,15 +10,10 @@ object Constants {
     /**
      * SHA-1 of Yalla Group's signing certificate (CN=Yalla Group), from the APK the developer hosts
      * on ysscores.com. Kept for reference: the app's core (scores, news, lineups) needs no account,
-     * so no patch uses it today.
+     * so no patch uses it today. From 6.0.20 the APK there is signed with the app's Google Play key
+     * instead (SHA-1 c00557b630e3c6f14a22bbf02182417ac9dea806).
      */
     const val SIGNATURE = "ebb403895461c1453e25a0483c667e2cf5a9dc32"
-
-    /**
-     * The app is Flutter: its own code is Dart (lib/<abi>/libapp.so) and can't be patched here. The
-     * patches hook the Java side of the Flutter plugins instead, which keep their names.
-     */
-    const val ADS_PLUGIN = "Lio/flutter/plugins/googlemobileads"
 
     val COMPATIBILITY_YALLA_SHOOT = Compatibility(
         name = "Yalla Shoot",

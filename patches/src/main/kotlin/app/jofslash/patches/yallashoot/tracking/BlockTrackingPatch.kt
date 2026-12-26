@@ -2,13 +2,19 @@ package app.jofslash.patches.yallashoot.tracking
 
 import app.jofslash.patches.yallashoot.shared.Constants.COMPATIBILITY_YALLA_SHOOT
 import app.jofslash.patches.yallashoot.shared.editManifest
-import app.jofslash.patches.shared.methodsOf
+import app.jofslash.patches.shared.methodsWhere
+import app.jofslash.patches.yallashoot.shared.isStatic
+import app.jofslash.patches.yallashoot.shared.methodWithString
+import app.jofslash.patches.yallashoot.shared.parameters
 import app.jofslash.patches.shared.returnEarly
 import app.jofslash.patches.yallashoot.shared.setApplicationMetaData
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 
-private const val CRASHLYTICS = "Lcom/google/firebase/crashlytics/FirebaseCrashlytics;"
+// FirebaseCrashlytics.getInstance() throws with this message when the component is missing. It is
+// how the class is found: from 6.0.20 R8 renames it (6.0.15 kept com.google.firebase.crashlytics
+// .FirebaseCrashlytics).
+private const val GET_INSTANCE_ERROR = "FirebaseCrashlytics component is not present."
 
 private val blockTrackingResourcePatch = resourcePatch {
     execute {
@@ -38,9 +44,16 @@ val blockTrackingPatch = bytecodePatch(
     dependsOn(blockTrackingResourcePatch)
 
     execute {
-        // Both setCrashlyticsCollectionEnabled overloads (boolean and Boolean) do nothing, so the
-        // collection stays at the manifest's "off". Crash reports then stay on the phone.
-        val switches = methodsOf(CRASHLYTICS, "setCrashlyticsCollectionEnabled")
+        // setCrashlyticsCollectionEnabled does nothing, so the collection stays at the manifest's
+        // "off". Crash reports then stay on the phone. 6.0.15 has two overloads (boolean and
+        // Boolean), 6.0.20 only the Boolean one: every instance void method with one boolean.
+        val crashlytics = methodWithString(GET_INSTANCE_ERROR, "FirebaseCrashlytics.getInstance") {
+            it.isStatic() && it.parameterTypes.isEmpty() && it.returnType == it.definingClass
+        }.definingClass
+        val switches = methodsWhere(crashlytics, "setCrashlyticsCollectionEnabled") { method ->
+            !method.isStatic() && method.returnType == "V" &&
+                    method.parameters().let { it == listOf("Z") || it == listOf("Ljava/lang/Boolean;") }
+        }
         switches.forEach { it.returnEarly() }
     }
 }

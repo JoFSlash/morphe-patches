@@ -68,6 +68,8 @@
     "play_country": "EG",
     "file": "apk",
     "cert_sha256": "d3a11cb88e2f5ace53d36a40fa360dcd03fa32b09b14b476fa28ed7db2b07f94",
+    "more_signatures": ["c00557b630e3c6f14a22bbf02182417ac9dea806"],
+    "more_signatures_note": "From 6.0.20 the APK on ysscores.com is signed with the same key as the Google Play copy (CN=Android, O=Google Inc., SHA-256 0d5c801b), not CN=Yalla Group.",
     "signer": "Yalla Group",
     "shows": "shows its own screen",
     "phone_test": "open today's matches, a match page and the news on a phone: the emulator test only starts the app."
