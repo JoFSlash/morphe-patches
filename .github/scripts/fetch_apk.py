@@ -270,9 +270,37 @@ def download_apkpure(app, version, out):
     print(f"Downloaded {len(data)} bytes to {out}.")
 
 
+def latest_version_code(endpoint):
+    """The version code of the file APKPure's latest endpoint would serve, or None. The redirect's
+    path names the file as base64 of "<package>_<version code>_<hash>"."""
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *args):
+            return None
+
+    opener = urllib.request.build_opener(NoRedirect)
+    request = urllib.request.Request(endpoint, headers=APKPURE_HEADERS, method="HEAD")
+    try:
+        opener.open(request, timeout=60)
+    except urllib.error.HTTPError as ex:
+        if ex.code in (301, 302, 303, 307, 308):
+            path = urllib.parse.urlparse(ex.headers.get("Location", "")).path.rsplit("/", 1)[-1]
+            try:
+                name = base64.urlsafe_b64decode(path + "=" * (-len(path) % 4)).decode("utf-8", "replace")
+            except ValueError:
+                return None
+            match = re.match(r".+_(\d+)_[0-9a-f]+$", name)
+            return match.group(1) if match else None
+    except (OSError, http.client.HTTPException):
+        pass
+    return None
+
+
 def download_hand(app, version, out):
     """An app that isn't on APKMirror: APKPure's XAPK of its newest version, repacked as an APKS
-    (base.apk and the split_config.*.apk splits). APKPure only hands out the newest version."""
+    (base.apk and the split_config.*.apk splits). APKPure only hands out the newest version. Its
+    latest endpoint picks the CPU type itself (Babbel 22.27.1: armeabi-v7a, which the x86_64
+    emulator of the tests can't install), so the file is asked for by its version code with
+    arm64-v8a, as a phone would."""
     endpoint = f"https://d.apkpure.com/b/XAPK/{app.package}?version=latest"
     latest = None
     try:
@@ -281,6 +309,9 @@ def download_hand(app, version, out):
         pass  # fall through to the full download, which also carries the version
     if latest and not named(latest, version):
         raise NotFound(f"APKPure's latest {app.name} is {latest}, not {version}")
+    code = latest_version_code(endpoint)
+    if code:
+        endpoint = f"https://d.apkpure.com/b/XAPK/{app.package}?versionCode={code}&nc=arm64-v8a&sv=34"
     response, where = open_endpoint(endpoint)
     match = re.search(r"(\d+(?:\.\d+){2,})", where)
     served = match.group(1) if match else None
