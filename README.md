@@ -95,7 +95,9 @@ Each app's page lists its patches, the supported app versions and what to know b
    in Morphe Manager, then pick the patches you want.
    - **Signing in with Google** needs [MicroG-RE](https://github.com/MorpheApp/MicroG-RE/releases) in the apps
      that have the **GmsCore support** patch: the patched app is no longer signed by its maker, so it signs in
-     through MicroG-RE instead of Google Play services. The app's page says so.
+     through MicroG-RE instead of Google Play services. The app's page says so. Patches newer than 1.17.1
+     need MicroG-RE 8.0 or newer (`app.morphe.android.gms`); an app patched with 1.17.1 or older still needs
+     MicroG-RE 7.x (`app.revanced.android.gms`) until you patch it again.
 4. Uninstall the Play Store version before installing the patched one, unless you patch a clone. The patched app
    is signed with a different key, so Android won't install it over the original.
 
