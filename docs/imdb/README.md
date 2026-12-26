@@ -8,7 +8,7 @@ Patches for the [IMDb](https://play.google.com/store/apps/details?id=com.imdb.mo
 TV database, applied with [Morphe](https://morphe.software). The patches take out the ads and stop the
 third-party trackers, so browsing and search run on their own with nothing watching.
 
-Works with IMDb <!-- VERSIONS_START -->9.3.7.109370600<!-- VERSIONS_END --> on Android 11 or newer. Browsing and
+Works with IMDb <!-- VERSIONS_START -->9.3.8.109380300 and 9.3.7.109370600<!-- VERSIONS_END --> on Android 11 or newer. Browsing and
 search need no account and no root. Signing in with Google needs MicroG-RE (see below).
 
 - **No ads:** IMDb's own "Sponsored" banners (home screen, title pages, search, video feed), the video ads
@@ -61,7 +61,7 @@ nothing you would otherwise pay for. These patches don't touch any account or pa
 ## Patches
 
 <!-- PATCHES_START -->
-Version 1.17.1, 6 patches. Supported IMDb versions: 9.3.7.109370600.
+Version 1.18.0, 6 patches. Supported IMDb versions: 9.3.8.109380300, 9.3.7.109370600.
 
 <details>
 <summary><b>Ads</b> (1)</summary>
