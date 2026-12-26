@@ -104,6 +104,11 @@ If MicroG-RE or Google change that, signing in stops working for every patched a
 here can fix it until MicroG-RE does. If it happens to you, please
 [open an issue](https://github.com/JoFSlash/morphe-patches/issues/new?template=bug_report.yml).
 
+**Which MicroG-RE do I need?**
+MicroG-RE 8.0 or newer (`app.morphe.android.gms`). It installs next to MicroG-RE 7.x and moves your accounts
+over. An app patched with patches 1.17.1 or older still uses 7.x (`app.revanced.android.gms`), so keep 7.x
+until you have patched it again.
+
 **"Sign in" opens MicroG-RE's Add account screen.**
 MicroG-RE has no Google account yet. Add yours there, then tap Sign in in Google Health again.
 
