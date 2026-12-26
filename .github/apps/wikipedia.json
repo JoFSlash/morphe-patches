@@ -31,11 +31,11 @@
     "file": "wikipedia.apkm"
   },
   "android": {
-    "note": "Wikipedia needs Android 7 (minSdk 24). APKMirror only has an arm64 bundle of some versions (50626), and the emulator translates ARM code only on Android 11 and newer, so the oldest tested version is Android 11. The release tries the oldest Android version tested here, the newest stable one and the next one; a pull request the oldest and the newest stable.",
+    "note": "Wikipedia needs Android 7 (minSdk 24). APKMirror only has an arm64 bundle for Android 12L and newer of some versions (50626), and the emulator translates ARM code only on Android 11 and newer, so the oldest tested version is Android 13. The release tries the oldest Android version tested here, the newest stable one and the next one; a pull request the oldest and the newest stable.",
     "pull_request": [
       {
-        "api": "30",
-        "android": "11",
+        "api": "33",
+        "android": "13",
         "channel": "stable"
       },
       {
@@ -46,8 +46,8 @@
     ],
     "full": [
       {
-        "api": "30",
-        "android": "11",
+        "api": "33",
+        "android": "13",
         "channel": "stable"
       },
       {
