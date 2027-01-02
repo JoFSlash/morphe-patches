@@ -30,28 +30,18 @@
     "file": "glassify.apks"
   },
   "android": {
-    "note": "Glassify 1.8.5 needs Android 11 (minSdk 30). The tested file has 32-bit ARM code (APKPure only has armeabi-v7a), which the emulator translates.",
+    "note": "Glassify 1.8.5 needs Android 11 (minSdk 30). The tested file only has 32-bit ARM code (APKPure only has armeabi-v7a). The x86_64 emulator images from Android 12 on only translate 64-bit ARM code (INSTALL_FAILED_NO_MATCHING_ABIS), so the test runs on Android 11, whose image still translates 32-bit ARM code.",
     "pull_request": [
       {
-        "api": "34",
-        "android": "14",
-        "channel": "stable"
-      },
-      {
-        "api": "36",
-        "android": "16",
+        "api": "30",
+        "android": "11",
         "channel": "stable"
       }
     ],
     "full": [
       {
-        "api": "34",
-        "android": "14",
-        "channel": "stable"
-      },
-      {
-        "api": "36",
-        "android": "16",
+        "api": "30",
+        "android": "11",
         "channel": "stable"
       }
     ]
@@ -73,7 +63,7 @@
     "file": "apks",
     "cert_sha256": "e7c67de8db49d2f7ee408ea5df09528222abbedaa31be0fec6fa1eac035452cd",
     "signer": "Mahmoud Zadah",
-    "emulator_api": 34,
+    "emulator_api": 30,
     "check_flags": "--expect-screen",
     "shows": "shows its own screen",
     "phone_test": "add a widget to the home screen and apply a few widgets in the app on a phone: the emulator test only starts the app."
