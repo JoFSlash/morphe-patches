@@ -287,6 +287,8 @@ def start_and_check(check, apks, expect_screen, patched):
     # screen the check looks for (an older Android has no such permission and ignores this).
     for permission in check.checks.get("grant", []):
         run([adb, "shell", "pm", "grant", target, permission])
+    if check.hook("after_install"):
+        check.hook("after_install")(check, apks)
     run([adb, "logcat", "-c"])
     print("  Starting the app ...")
     launch = [adb, "shell", "monkey", "-p", target, "-c", "android.intent.category.LAUNCHER", "1"]
@@ -307,6 +309,12 @@ def start_and_check(check, apks, expect_screen, patched):
         print("The app crashed at start:" if crashes else "The app is not running after 45 seconds.")
         for line in crashes[:10]:
             print("  " + line)
+        lines = log.splitlines()
+        first = next((i for i, line in enumerate(lines) if "FATAL EXCEPTION" in line), None)
+        if first is not None:
+            print("The first crash:")
+            for line in [l for l in lines[first:first + 60] if "AndroidRuntime" in l][:30]:
+                print("  " + line)
         return False
     print("The app started and is running.")
     if expect_screen:

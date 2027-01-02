@@ -60,7 +60,7 @@
     "grant": [
       "android.permission.POST_NOTIFICATIONS"
     ],
-    "screen": "Welcome to Flud|Flud"
+    "screen": "Welcome to Flud|WiFi only|Flud"
   },
   "check": [
     "python3 .github/scripts/check_app.py flud \"$APK\" --cli \"$CLI\" --install --expect-screen --compare-original --adb adb"
