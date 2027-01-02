@@ -170,12 +170,21 @@ jobs:
     uses: ./.github/workflows/feed-test.yml
     secrets: inherit
 
+  # The original APKs on VirusTotal (by their SHA-256; nothing is uploaded).
+  virustotal:
+    name: VirusTotal check
+    needs: apps
+    if: github.event_name != 'schedule'
+    uses: ./.github/workflows/virustotal.yml
+    secrets: inherit
+
   release:
     name: Release
-    needs: [apps, emulator, feed]
+    needs: [apps, emulator, feed, virustotal]
     if: >-
       !cancelled()
       && needs.apps.result == 'success'
+      && needs.virustotal.result == 'success'
       && (needs.emulator.result == 'success' || (needs.emulator.result == 'skipped' && needs.apps.outputs.apps == '[]'))
       && (needs.feed.outputs.result == 'passed' || needs.apps.outputs.feed == 'passed' || (github.event_name == 'workflow_dispatch' && inputs.skip-feed-test))
     permissions:
@@ -266,7 +275,7 @@ jobs:
   # Says on GitHub when a release didn't go out, so a red run on a release morning isn't missed.
   report:
     name: Open or close the issue
-    needs: [apps, emulator, feed, release]
+    needs: [apps, emulator, feed, virustotal, release]
     if: ${{ !cancelled() && github.event_name != 'schedule' && github.ref == 'refs/heads/main' }}
     permissions:
       issues: write
@@ -279,6 +288,7 @@ jobs:
           APPS: ${{ needs.apps.result }}
           EMULATOR: ${{ needs.emulator.result }}
           FEED: ${{ needs.feed.outputs.result || needs.feed.result }}
+          VIRUSTOTAL: ${{ needs.virustotal.result }}
           RELEASE: ${{ needs.release.result }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
@@ -294,6 +304,8 @@ jobs:
             why="Finding the apps to test failed ($APPS)."
           elif [ "$EMULATOR" != "success" ] && [ "$EMULATOR" != "skipped" ]; then
             why="An emulator test didn't pass ($EMULATOR): a patch doesn't apply, or a patched app doesn't start. The run shows which app."
+          elif [ "$VIRUSTOTAL" != "success" ]; then
+            why="The VirusTotal check didn't pass ($VIRUSTOTAL): an original APK was called malicious, or the lookup failed. The run shows which APK."
           elif [ "$RELEASE" = "skipped" ]; then
             why="The feed test didn't pass ($FEED). The issue \"Feed test needs attention\" says why."
           else

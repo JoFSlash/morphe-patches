@@ -1,0 +1,62 @@
+name: VirusTotal check
+
+# Looks up the original APKs the patches are tested with (JoFSlash/morphe-apks) on VirusTotal, by
+# their SHA-256 only: no file is uploaded. An APK fails when two or more engines call it malicious
+# (.github/scripts/vt_check.py). The release runs this for every app before it publishes anything.
+#
+# Needs the VT_API_KEY secret (a VirusTotal API key; the free one allows 4 lookups a minute, so all
+# apps take about 40 minutes) and APKS_TOKEN as the emulator test does.
+
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: 'One app (its file name in .github/apps without .json); empty: every app'
+        required: false
+        default: ''
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Look up the APKs on VirusTotal
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Download each app and look it up
+        env:
+          APKS_TOKEN: ${{ secrets.APKS_TOKEN || secrets.QUORA_APKS_TOKEN }}
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
+          APP: ${{ inputs.app }}
+        run: |
+          if [ -z "$VT_API_KEY" ]; then echo "::error::VT_API_KEY isn't set."; exit 1; fi
+          if [ -z "$APKS_TOKEN" ]; then echo "::error::APKS_TOKEN isn't set."; exit 1; fi
+          if [ -n "$APP" ]; then files=".github/apps/$APP.json"; else files=$(ls .github/apps/*.json); fi
+          dir="$RUNNER_TEMP/apks"
+          mkdir -p "$dir"
+          args=()
+          for file in $files; do
+            app=$(basename "$file" .json)
+            # The same version the emulator test uses (emulator-app.yml).
+            versions=$(grep -oE 'AppTarget\(version = "[^"]+"' "$(jq -r .patches "$file")/shared/Constants.kt" \
+              | sed -E 's/.*"([^"]+)"/\1/')
+            if [ "$(jq -r .apk.version "$file")" = "newest" ]; then
+              version=$(echo "$versions" | sort -V | tail -1)
+            else
+              version=$(echo "$versions" | head -1)
+            fi
+            asset=$(jq -r .apk.asset "$file" | sed "s/{version}/$version/g")
+            out="$dir/$app-$(jq -r .apk.file "$file")"
+            if GH_TOKEN="$APKS_TOKEN" gh release download "$(jq -r .apk.release "$file")-$version" \
+                -R JoFSlash/morphe-apks -p "$asset" -O "$out"; then
+              args+=("$app $version=$out")
+            else
+              echo "::warning::$app $version: no APK in JoFSlash/morphe-apks, not checked."
+            fi
+          done
+          python3 .github/scripts/vt_check.py "${args[@]}"
