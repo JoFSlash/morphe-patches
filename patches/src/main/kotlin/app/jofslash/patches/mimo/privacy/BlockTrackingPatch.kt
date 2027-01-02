@@ -2,6 +2,7 @@ package app.jofslash.patches.mimo.privacy
 
 import app.jofslash.patches.mimo.shared.Constants.COMPATIBILITY_MIMO
 import app.jofslash.patches.shared.blockAdjust
+import app.jofslash.patches.shared.blockMixpanel
 import app.jofslash.patches.shared.disableCrashlytics
 import app.jofslash.patches.shared.disableFirebaseAnalytics
 import app.jofslash.patches.shared.editManifest
@@ -20,7 +21,7 @@ private val manifestPatch = resourcePatch {
 @Suppress("unused")
 val blockTrackingPatch = bytecodePatch(
     name = "Block tracking",
-    description = "Turns off Google Analytics for Firebase, Crashlytics' crash reports and Adjust.",
+    description = "Turns off Google Analytics for Firebase, Crashlytics' crash reports, Adjust and Mixpanel.",
     default = true
 ) {
     category("Privacy")
@@ -29,5 +30,6 @@ val blockTrackingPatch = bytecodePatch(
 
     execute {
         blockAdjust()
+        blockMixpanel()
     }
 }
