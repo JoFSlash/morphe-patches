@@ -1,5 +1,8 @@
 # Contributing to the Getcontact patches
 
+"Hide rating prompts" makes `showRateUsWhen` (the app's own rate us sheet; its class is renamed) answer as when its
+conditions aren't met.
+
 These patches use code that several apps share:
 
 - `shared/AdSdks.kt` makes the methods of the ad SDKs that ask for an ad return at once.

@@ -6,16 +6,18 @@
     "style": "generated",
     "order": [
       "Ads",
+      "Interface",
       "Privacy"
     ],
     "intro": {
       "Ads": "Ads inside the app.",
+      "Interface": "What pops up in the app.",
       "Privacy": "Trackers and permissions. They change nothing you see."
     }
   },
   "store": "https://play.google.com/store/apps/details?id=app.source.getcontact",
   "package": "app.source.getcontact",
-  "summary": "Hide the ads, turn off trackers and remove the advertising ID.",
+  "summary": "Hide the ads and rating prompts, turn off trackers and remove the advertising ID.",
   "owners": [
     "Getverify"
   ],
