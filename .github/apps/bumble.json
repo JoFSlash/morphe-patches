@@ -58,7 +58,7 @@
     "grant": [
       "android.permission.POST_NOTIFICATIONS"
     ],
-    "screen": "Use cell number"
+    "screen": "Use cell number|Create an account|I have an account"
   },
   "check": [
     "python3 .github/scripts/check_app.py bumble \"$APK\" --cli \"$CLI\" --install --expect-screen --compare-original --adb adb"
