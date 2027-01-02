@@ -5,6 +5,7 @@
   "readme": {
     "style": "generated",
     "order": [
+      "App",
       "Ads",
       "Interface",
       "Privacy"
@@ -12,7 +13,8 @@
     "intro": {
       "Ads": "Ads inside the app.",
       "Interface": "What pops up in the app.",
-      "Privacy": "Trackers and permissions. They change nothing you see."
+      "Privacy": "Trackers and permissions. They change nothing you see.",
+      "App": "Needed for the patched app to start."
     }
   },
   "store": "https://play.google.com/store/apps/details?id=com.delphicoder.flud",
