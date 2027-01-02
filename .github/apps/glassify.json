@@ -1,0 +1,81 @@
+{
+  "name": "Glassify",
+  "patches": "patches/src/main/kotlin/app/jofslash/patches/glassify",
+  "docs": "docs/glassify/README.md",
+  "readme": {
+    "style": "generated",
+    "order": [
+      "App",
+      "Ads",
+      "Interface",
+      "Privacy"
+    ],
+    "intro": {
+      "App": "Needed for the patched app to start.",
+      "Ads": "Ads inside the app.",
+      "Interface": "What pops up in the app.",
+      "Privacy": "Trackers and permissions. They change nothing you see."
+    }
+  },
+  "store": "https://play.google.com/store/apps/details?id=com.mahmoudzadah.glassifywidgets",
+  "package": "com.mahmoudzadah.glassifywidgets",
+  "summary": "Hide the ads, turn off trackers and remove the advertising ID.",
+  "owners": [
+    "Mahmoud Zadah"
+  ],
+  "apk": {
+    "release": "glassify",
+    "version": "first",
+    "asset": "*.apks",
+    "file": "glassify.apks"
+  },
+  "android": {
+    "note": "Glassify 1.8.5 needs Android 11 (minSdk 30). The tested file has 32-bit ARM code (APKPure only has armeabi-v7a), which the emulator translates.",
+    "pull_request": [
+      {
+        "api": "34",
+        "android": "14",
+        "channel": "stable"
+      },
+      {
+        "api": "36",
+        "android": "16",
+        "channel": "stable"
+      }
+    ],
+    "full": [
+      {
+        "api": "34",
+        "android": "14",
+        "channel": "stable"
+      },
+      {
+        "api": "36",
+        "android": "16",
+        "channel": "stable"
+      }
+    ]
+  },
+  "checks": {
+    "grant": [
+      "android.permission.POST_NOTIFICATIONS"
+    ],
+    "screen": "Glassify"
+  },
+  "check": [
+    "python3 .github/scripts/check_app.py glassify \"$APK\" --cli \"$CLI\" --install --expect-screen --compare-original --adb adb"
+  ],
+  "versions": {
+    "pattern": "\\d+(\\.\\d+)+",
+    "example": "1.8.5",
+    "source": "hand",
+    "play_country": "US",
+    "file": "apks",
+    "cert_sha256": "e7c67de8db49d2f7ee408ea5df09528222abbedaa31be0fec6fa1eac035452cd",
+    "signer": "Mahmoud Zadah",
+    "emulator_api": 34,
+    "check_flags": "--expect-screen",
+    "shows": "shows its own screen",
+    "phone_test": "add a widget to the home screen and apply a few widgets in the app on a phone: the emulator test only starts the app."
+  }
+}
