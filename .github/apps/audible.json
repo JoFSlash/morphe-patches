@@ -5,15 +5,17 @@
   "readme": {
     "style": "generated",
     "order": [
+      "Interface",
       "Privacy"
     ],
     "intro": {
+      "Interface": "What pops up in the app.",
       "Privacy": "Trackers and permissions. They change nothing you see."
     }
   },
   "store": "https://play.google.com/store/apps/details?id=com.audible.application",
   "package": "com.audible.application",
-  "summary": "Turn off crash reports and remove the advertising ID.",
+  "summary": "Hide the membership upsell, turn off crash reports and remove the advertising ID.",
   "owners": [
     "Audible"
   ],

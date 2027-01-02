@@ -1,5 +1,8 @@
 # Contributing to the Audible patches
 
+"Hide membership upsell" turns on Audible's own switch `DisableUpsellBottomSheetToggler`, which the home
+screen asks before it opens the upsell sheet.
+
 These patches use code that several apps share:
 
 - `shared/Trackers.kt` turns the trackers off, in the manifest where they have a setting for it.
