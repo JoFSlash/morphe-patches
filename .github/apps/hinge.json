@@ -1,0 +1,77 @@
+{
+  "name": "Hinge",
+  "patches": "patches/src/main/kotlin/app/jofslash/patches/hinge",
+  "docs": "docs/hinge/README.md",
+  "readme": {
+    "style": "generated",
+    "order": [
+      "Interface",
+      "Privacy"
+    ],
+    "intro": {
+      "Interface": "What pops up in the app.",
+      "Privacy": "Trackers and permissions. They change nothing you see."
+    }
+  },
+  "store": "https://play.google.com/store/apps/details?id=co.hinge.app",
+  "package": "co.hinge.app",
+  "summary": "Turn off trackers, remove the advertising ID and hide the rating prompt.",
+  "owners": [
+    "Hinge"
+  ],
+  "apk": {
+    "release": "hinge",
+    "version": "first",
+    "asset": "*.apks",
+    "file": "hinge.apks"
+  },
+  "android": {
+    "note": "Hinge 10.16.0 needs Android 12L (minSdk 32). The tested file has ARM code, which the emulator translates.",
+    "pull_request": [
+      {
+        "api": "34",
+        "android": "14",
+        "channel": "stable"
+      },
+      {
+        "api": "36",
+        "android": "16",
+        "channel": "stable"
+      }
+    ],
+    "full": [
+      {
+        "api": "34",
+        "android": "14",
+        "channel": "stable"
+      },
+      {
+        "api": "36",
+        "android": "16",
+        "channel": "stable"
+      }
+    ]
+  },
+  "checks": {
+    "grant": [
+      "android.permission.POST_NOTIFICATIONS"
+    ],
+    "screen": "Designed to be deleted."
+  },
+  "check": [
+    "python3 .github/scripts/check_app.py hinge \"$APK\" --cli \"$CLI\" --install --expect-screen --compare-original --adb adb"
+  ],
+  "versions": {
+    "pattern": "\\d+(\\.\\d+)+",
+    "example": "10.16.0",
+    "source": "hand",
+    "play_country": "US",
+    "file": "apks",
+    "cert_sha256": "3c9e975e34b99eaab1e6ce0955bdb7f5499e36cbba56619c1eeed196c5635e5f",
+    "signer": "Hinge",
+    "emulator_api": 34,
+    "check_flags": "--expect-screen",
+    "shows": "shows its own screen",
+    "phone_test": "sign in and open Discover, Likes You and a chat on a phone: the emulator test only starts the app."
+  }
+}
