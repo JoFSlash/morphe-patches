@@ -30,7 +30,7 @@ CODE_SPLIT = ("arm64", "armeabi", "x86")
 def apks_in(path):
     """(name, bytes) of each APK with code in the file."""
     if not zipfile.is_zipfile(path):
-        return
+        sys.exit(f"{path} is missing or isn't an APK or a bundle.")
     with zipfile.ZipFile(path) as z:
         inner = [n for n in z.namelist() if n.endswith(".apk")]
         if not inner:  # a plain APK
