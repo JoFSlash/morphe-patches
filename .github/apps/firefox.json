@@ -1,0 +1,75 @@
+{
+  "name": "Firefox",
+  "patches": "patches/src/main/kotlin/app/jofslash/patches/firefox",
+  "docs": "docs/firefox/README.md",
+  "readme": {
+    "style": "generated",
+    "order": [
+      "Interface"
+    ],
+    "intro": {
+      "Interface": "What the browser shows."
+    }
+  },
+  "store": "https://play.google.com/store/apps/details?id=org.mozilla.firefox",
+  "package": "org.mozilla.firefox",
+  "summary": "Hide the AI page summaries.",
+  "owners": [
+    "Mozilla"
+  ],
+  "apk": {
+    "release": "firefox",
+    "version": "first",
+    "asset": "*.apks",
+    "file": "firefox.apks"
+  },
+  "android": {
+    "note": "Firefox 162.0.2 needs Android 12L (minSdk 32). The tested file has ARM code, which the emulator translates.",
+    "pull_request": [
+      {
+        "api": "34",
+        "android": "14",
+        "channel": "stable"
+      },
+      {
+        "api": "36",
+        "android": "16",
+        "channel": "stable"
+      }
+    ],
+    "full": [
+      {
+        "api": "34",
+        "android": "14",
+        "channel": "stable"
+      },
+      {
+        "api": "36",
+        "android": "16",
+        "channel": "stable"
+      }
+    ]
+  },
+  "checks": {
+    "grant": [
+      "android.permission.POST_NOTIFICATIONS"
+    ],
+    "screen": "Firefox"
+  },
+  "check": [
+    "python3 .github/scripts/check_app.py firefox \"$APK\" --cli \"$CLI\" --install --expect-screen --compare-original --adb adb"
+  ],
+  "versions": {
+    "pattern": "\\d+(\\.\\d+)+",
+    "example": "162.0.2",
+    "source": "hand",
+    "play_country": "US",
+    "file": "apks",
+    "cert_sha256": "a78b62a5165b4494b2fead9e76a280d22d937fee6251aece599446b2ea319b04",
+    "signer": "Mozilla",
+    "emulator_api": 34,
+    "check_flags": "--expect-screen",
+    "shows": "shows its own screen",
+    "phone_test": "open a long article on a phone and check that the menu has no \"Summarize page\": the emulator test only starts the app."
+  }
+}
