@@ -2,7 +2,11 @@ package app.jofslash.patches.shared
 
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import org.w3c.dom.Document
 
 private const val APPS_FLYER = "Lcom/appsflyer/AppsFlyerLib;"
@@ -60,6 +64,40 @@ internal fun BytecodePatchContext.blockAdjust() {
     methodsWhere(ADJUST, "onCreate / initSdk") {
         it.returnType == "V" && it.name in setOf("onCreate", "initSdk", "trackEvent", "trackAdRevenue")
     }.forEach { it.returnEarly() }
+}
+
+/** A string only MixpanelAPI itself has, even when R8 renamed the SDK. */
+private const val MIXPANEL_IDENTIFY_ERROR = "Can't identify with null distinct_id."
+
+/**
+ * Opts Mixpanel out of tracking, as MixpanelAPI.optOutTracking() would: its hasOptedOutTracking()
+ * now always says yes, so track, identify and people updates are dropped before they are queued.
+ * Finds the SDK by its strings, so it works when R8 renamed it.
+ */
+internal fun BytecodePatchContext.blockMixpanel() {
+    fun strings(method: com.android.tools.smali.dexlib2.iface.Method) =
+        (method.implementation?.instructions ?: emptyList()).mapNotNull {
+            ((it as? ReferenceInstruction)?.reference as? StringReference)?.string
+        }
+
+    val apis = mutableListOf<ClassDef>()
+    classDefForEach { classDef ->
+        if (classDef.methods.any { MIXPANEL_IDENTIFY_ERROR in strings(it) }) apis += classDef
+    }
+    val api = apis.singleOrNull() ?: throw PatchException("Expected one MixpanelAPI, found ${apis.size}")
+
+    // track(String, JSONObject) starts with "if (hasOptedOutTracking()) return".
+    val optedOut = api.methods.filter {
+        it.returnType == "V" && it.parameterTypes.map { p -> p.toString() } == listOf("Ljava/lang/String;", "Lorg/json/JSONObject;")
+    }.mapNotNull { method ->
+        val first = method.implementation?.instructions?.firstOrNull() ?: return@mapNotNull null
+        if (first.opcode != Opcode.INVOKE_VIRTUAL) return@mapNotNull null
+        val called = (first as ReferenceInstruction).reference as MethodReference
+        called.takeIf { it.definingClass == api.type && it.returnType == "Z" && it.parameterTypes.isEmpty() }
+    }.distinctBy { it.name }.singleOrNull()
+        ?: throw PatchException("Couldn't find MixpanelAPI.hasOptedOutTracking")
+
+    methodOf(api.type, optedOut.name, emptyList()).returnBoolean(true)
 }
 
 /** Google's data transport backend ("cct") that sends Clearcut (Firelog) logs to Google. */
