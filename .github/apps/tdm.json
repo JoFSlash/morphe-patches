@@ -5,17 +5,19 @@
   "readme": {
     "style": "generated",
     "order": [
+      "Ads",
       "Interface",
       "Privacy"
     ],
     "intro": {
+      "Ads": "Ads inside the app.",
       "Interface": "What pops up in the app.",
       "Privacy": "Trackers and permissions. They change nothing you see."
     }
   },
   "store": "https://play.google.com/store/apps/details?id=com.tdm.manager",
   "package": "com.tdm.manager",
-  "summary": "Stop the rating prompts, turn off trackers and remove the advertising ID.",
+  "summary": "Hide ads, stop the rating prompts, turn off trackers and remove the advertising ID.",
   "owners": [
     "TDM"
   ],
