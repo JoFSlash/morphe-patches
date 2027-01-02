@@ -287,6 +287,8 @@ def start_and_check(check, apks, expect_screen, patched):
     # screen the check looks for (an older Android has no such permission and ignores this).
     for permission in check.checks.get("grant", []):
         run([adb, "shell", "pm", "grant", target, permission])
+    if check.hook("after_install"):
+        check.hook("after_install")(check, apks)
     run([adb, "logcat", "-c"])
     print("  Starting the app ...")
     launch = [adb, "shell", "monkey", "-p", target, "-c", "android.intent.category.LAUNCHER", "1"]
