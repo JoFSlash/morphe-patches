@@ -1,5 +1,8 @@
 # Contributing to the Tapo patches
 
+"Hide promotions" makes every request of TP-Link's in-app messaging (`IAMRepository`) take the path it takes
+when the server's address isn't known yet ("IAC server url is not prepared!!").
+
 These patches use code that several apps share:
 
 - `shared/Trackers.kt` turns the trackers off, in the manifest where they have a setting for it.
